@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS Intech | Ingeniería, Arquitectura y Gestión Patrimonial — Colombia &amp; EE. UU.</title>
+    <title>NEXUS Intech | Del primer cálculo a la última llave — Ingeniería, Arquitectura y Gestión Patrimonial</title>
+    <meta name="description" content="NEXUS Intech: inmobiliaria, construcción e ingeniería en un solo lugar. Villavicencio, toda Colombia y conexión con Estados Unidos.">
+    <meta name="theme-color" content="#1E1E1C">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -11,9 +13,12 @@
         :root {
             --alabaster: #F6F4EF;
             --stone: #EAE6DF;
-            --charcoal: #141413;
-            --bronze: #8C7A5B;
-            --bronze-light: #A89572;
+            --charcoal: #1E1E1C;
+            --bronze: #9C6C4E;
+            --copper-1: #A37456;
+            --copper-2: #E0AA84;
+            --copper-grad: linear-gradient(110deg, #A37456, #E0AA84 55%, #A37456);
+            --bronze-light: #E0AA84;
             --white: #FFFFFF;
             --gray-sub: #6E6D69;
             --border-subtle: rgba(20, 20, 19, 0.12);
@@ -131,7 +136,7 @@
         .hero-bg {
             position: absolute;
             inset: 0;
-            background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85') no-repeat center center/cover;
+            background: url('assets/casa-moderna.jpg') no-repeat center center/cover;
             animation: kenBurns 24s infinite alternate linear;
             z-index: 1;
         }
@@ -1298,31 +1303,327 @@
             .visual-choice-btn { height: 210px; }
             .footer-content { grid-template-columns: 1fr; }
         }
+
+        /* ===== NUEVO v3: identidad cobre, movimiento y secciones nuevas ===== */
+        .logo-hex { width: 34px; height: auto; border-radius: 4px; }
+        .logo-badge { background: var(--copper-grad); color: #1E1E1C; }
+        .nav-cta:hover { background: var(--copper-1) !important; }
+        .hero::after { background: linear-gradient(180deg, rgba(30, 30, 28, 0.62) 0%, rgba(30, 30, 28, 0.9) 100%); }
+        .hero-bg { background-color: #1E1E1C; }
+        .hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: .35; pointer-events: none; }
+        .hero-lines .ln { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: nxDraw 3.2s ease forwards; }
+        .hero-lines .ln:nth-child(2) { animation-delay: .3s; } .hero-lines .ln:nth-child(3) { animation-delay: .6s; }
+        .hero-lines .ln:nth-child(4) { animation-delay: .8s; } .hero-lines .ln:nth-child(5) { animation-delay: 1s; } .hero-lines .ln:nth-child(6) { animation-delay: 1.2s; }
+        @keyframes nxDraw { to { stroke-dashoffset: 0; } }
+        .hero-hex { width: 92px; height: auto; margin: 0 auto 1.2rem; display: block; border-radius: 10px; filter: drop-shadow(0 8px 24px rgba(224,170,132,.25)); animation: nxFloat 6s ease-in-out infinite; }
+        @keyframes nxFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .hero-eyebrow { background: rgba(163,116,86,.28); border-color: rgba(224,170,132,.45); }
+        .hero-content .hero-slogan { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.75rem); letter-spacing: .01em; text-transform: none; margin: 0 0 .6rem; background: var(--copper-grad); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 1; }
+        .hero-trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2rem; }
+        .hero-trust li { font-size: .82rem; border: 1px solid rgba(224,170,132,.45); padding: .45rem .9rem; border-radius: 999px; color: #F6F4EF; background: rgba(30,30,28,.35); }
+        .btn-primary { border-left-color: var(--copper-2); transition: transform .25s, box-shadow .25s; }
+        .btn-primary:hover, .btn-secondary-hero:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+        .marquee { background: #1E1E1C; border-top: 1px solid rgba(224,170,132,.3); border-bottom: 1px solid rgba(224,170,132,.3); overflow: hidden; padding: .9rem 0; }
+        .marquee-track { display: flex; width: max-content; gap: 2.6rem; animation: nxMarq 45s linear infinite; }
+        .marquee-track span { color: #E0AA84; font-size: .9rem; letter-spacing: .04em; white-space: nowrap; display: flex; align-items: center; gap: 2.6rem; }
+        .marquee-track span::after { content: ''; width: 7px; height: 8px; background: #A37456; clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        @keyframes nxMarq { to { transform: translateX(-50%); } }
+        .editorial-card, .corridor-card, .division-card, .tech-action-card, .property-card, .service-box { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+        .editorial-card:hover, .corridor-card:hover, .division-card:hover, .tech-action-card:hover, .property-card:hover, .service-box:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(30,30,28,.12); }
+        .division-img, .tech-card-media, .choice-photo, .property-img, .mini-thumb { background-color: #2b2a28; transition: transform .6s ease; }
+        .division-card:hover .division-img { transform: scale(1.04); }
+        .noimg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpolygon points='30,2 90,2 118,52 90,102 30,102 2,52' fill='none' stroke='%23E0AA84' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E"), linear-gradient(135deg, #2b2a28, #1E1E1C) !important; background-size: 90px auto, cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+        .property-card.featured { outline: 2px solid var(--copper-1); outline-offset: -2px; }
+        .property-ref { position: absolute; left: .8rem; bottom: .8rem; font-size: .7rem; background: rgba(30,30,28,.75); color: #F6F4EF; padding: .2rem .55rem; border-radius: 999px; }
+        .property-img { position: relative; }
+        .whatsapp-float { animation: nxPulse 2.8s ease-in-out infinite; }
+        @keyframes nxPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,.45), 0 10px 25px rgba(0,0,0,.18); } 50% { box-shadow: 0 0 0 14px rgba(37,211,102,0), 0 10px 25px rgba(0,0,0,.18); } }
+        .nx-rv-on .nx-rv, .nx-rv-on .editorial-card, .nx-rv-on .corridor-card, .nx-rv-on .division-card, .nx-rv-on .section-header { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+        .nx-rv-on .is-in { opacity: 1 !important; transform: none !important; }
+        .nx-sec { padding: 5.5rem 0; }
+        .nx-dark { background: #1E1E1C; color: #F6F4EF; }
+        .nx-dark .section-header h2, .nx-dark .section-header p { color: #F6F4EF; }
+        .nx-dark .section-header span { color: #E0AA84; }
+        .nx-stone { background: var(--stone); }
+        .nx-wrap { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
+        .nx-kicker { font-size: .78rem; font-weight: 600; color: var(--bronze); letter-spacing: .04em; }
+        .nx-dark .nx-kicker { color: #E0AA84; }
+        .nx-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.6rem; border-radius: 6px; font: 600 .9rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; text-decoration: none; border: 1px solid var(--copper-1); transition: transform .25s, box-shadow .25s, background .25s; }
+        .nx-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(30,30,28,.18); }
+        .nx-fill { background: var(--copper-grad); color: #1E1E1C; border-color: transparent; }
+        .nx-ghost { background: transparent; color: var(--charcoal); }
+        .nx-link { color: var(--bronze); font-weight: 600; text-decoration: none; }
+        .nx-dark .nx-link { color: #E0AA84; }
+        .nx-link:hover { text-decoration: underline; }
+        .nx-prop { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 2.5rem; align-items: stretch; }
+        .nx-prop-media { position: relative; border-radius: 12px; overflow: hidden; min-height: 320px; background: #1E1E1C; }
+        .nx-prop-media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .nx-badge { position: absolute; top: 1rem; left: 1rem; background: var(--copper-grad); color: #1E1E1C; font-weight: 700; font-size: .8rem; padding: .35rem .8rem; border-radius: 999px; }
+        .nx-note-photo { position: absolute; bottom: 1rem; right: 1rem; font-size: .75rem; color: #F6F4EF; background: rgba(30,30,28,.75); padding: .3rem .7rem; border-radius: 999px; }
+        .nx-prop-info h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.08; margin: .4rem 0 1rem; }
+        .nx-specs { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .6rem; margin-bottom: 1rem; }
+        .nx-specs li { background: var(--white); border: 1px solid var(--border-subtle); border-radius: 8px; padding: .7rem; font-size: .82rem; color: var(--gray-sub); text-align: center; }
+        .nx-specs b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--charcoal); }
+        .nx-prop-info p { color: var(--gray-sub); }
+        .nx-price { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--charcoal) !important; margin: 1rem 0; font-weight: 600; }
+        .nx-price small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .8rem; color: var(--gray-sub); font-weight: 400; }
+        .nx-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+        .nx-owner { margin-top: 1.6rem; padding: 1.1rem 1.2rem; border-left: 3px solid var(--copper-1); background: var(--white); border-radius: 0 8px 8px 0; display: grid; gap: .3rem; font-size: .92rem; color: var(--gray-sub); }
+        .nx-owner b { color: var(--charcoal); }
+        .nx-route { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 1rem; position: relative; margin: 1rem 0 3rem; }
+        .nx-route::before { content: ''; position: absolute; left: 3%; right: 3%; top: 26px; height: 2px; background: rgba(224,170,132,.25); }
+        .nx-route::after { content: ''; position: absolute; left: 3%; top: 26px; height: 2px; width: 0; background: var(--copper-grad); transition: width 2.4s cubic-bezier(.16,1,.3,1); }
+        .nx-route.is-run::after { width: 94%; }
+        .nx-route li { position: relative; }
+        .nx-route i { font-style: normal; width: 54px; height: 54px; display: grid; place-items: center; background: #1E1E1C; color: #E0AA84; font: 600 1.35rem 'Cormorant Garamond', serif; position: relative; }
+        .nx-route i::before { content: ''; position: absolute; inset: 0; background: var(--copper-grad); clip-path: polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%); }
+        .nx-route i::after { content: ''; position: absolute; inset: 2px; background: #1E1E1C; clip-path: polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%); }
+        .nx-route i { z-index: 0; isolation: isolate; } .nx-route i::before { z-index: -2; } .nx-route i::after { z-index: -1; }
+        .nx-route b { display: block; margin-top: 1rem; font-size: .95rem; line-height: 1.3; }
+        .nx-route em { display: block; font-style: normal; color: #E0AA84; font-size: .8rem; font-weight: 600; margin-top: .2rem; white-space: nowrap; }
+        .nx-route span { display: block; color: #b8b1a5; font-size: .86rem; margin-top: .35rem; line-height: 1.45; }
+        .nx-plans { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.4rem; }
+        .nx-plan { border: 1px solid rgba(224,170,132,.3); border-radius: 12px; padding: 1.8rem; background: #262624; display: grid; gap: .6rem; transition: transform .35s, border-color .35s; }
+        .nx-plan:hover { transform: translateY(-4px); border-color: #E0AA84; }
+        .nx-plan h3 { font-size: 2rem; }
+        .nx-plan p { color: #cfc8bc; }
+        .nx-plan-pro { background: linear-gradient(160deg, #2e2a26, #1E1E1C); border-color: #A37456; }
+        .nx-small { font-size: .8rem; color: #a39d92; margin-top: 1.6rem; }
+        .nx-team { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.2rem; }
+        .nx-member { background: var(--white); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem; display: grid; gap: .35rem; align-content: start; transition: transform .35s, box-shadow .35s; }
+        .nx-member:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(30,30,28,.1); }
+        .nx-member img, .nx-member svg { width: 56px; height: 62px; border-radius: 6px; margin-bottom: .5rem; }
+        .nx-member b { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.15; }
+        .nx-member span { font-size: .82rem; color: var(--bronze); font-weight: 600; }
+        .nx-member p { font-size: .9rem; color: var(--gray-sub); }
+        .nx-allies { margin-top: 2rem; background: #1E1E1C; color: #F6F4EF; border-radius: 14px; padding: 2rem 2.2rem; display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; background-image: radial-gradient(circle at 90% 20%, rgba(224,170,132,.18), transparent 45%); }
+        .nx-allies > div { flex: 1 1 420px; }
+        .nx-allies h3 { font-size: 2rem; margin-bottom: .5rem; }
+        .nx-allies p { color: #cfc8bc; }
+        .nx-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+        .nx-chips span { border: 1px solid rgba(224,170,132,.45); padding: .3rem .75rem; border-radius: 999px; font-size: .8rem; color: #E8E2D5; }
+        .nx-faq-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 3rem; align-items: start; }
+        .nx-faq details { background: var(--white); border: 1px solid var(--border-subtle); border-radius: 10px; margin-bottom: .7rem; padding: 0 1.2rem; }
+        .nx-faq summary { cursor: pointer; padding: 1.1rem 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+        .nx-faq summary::-webkit-details-marker { display: none; }
+        .nx-faq summary::after { content: '+'; color: var(--bronze); font-size: 1.3rem; line-height: 1; transition: transform .3s; }
+        .nx-faq details[open] summary::after { transform: rotate(45deg); }
+        .nx-faq details p { padding: 0 0 1.1rem; color: var(--gray-sub); font-size: .94rem; }
+        .nx-alert-ok { margin-top: .8rem; font-size: .85rem; font-weight: 600; color: #2e7d4f; }
+        .mobile-bar { display: none; }
+        @media (max-width: 1100px) { .nx-route { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 2rem; } .nx-route::before, .nx-route::after { display: none; } .nx-team { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 860px) { .nx-prop, .nx-faq-grid, .nx-plans { grid-template-columns: minmax(0,1fr); } .nx-specs { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 600px) {
+            .nx-wrap { padding: 0 1.1rem; } .nx-sec { padding: 3.8rem 0; }
+            .nx-route { grid-template-columns: minmax(0,1fr); } .nx-route li { display: grid; grid-template-columns: 54px minmax(0,1fr); column-gap: 1rem; } .nx-route li > *:not(i) { grid-column: 2; } .nx-route i { grid-row: 1 / span 3; } .nx-route b { margin-top: 0; }
+            .nx-team { grid-template-columns: minmax(0,1fr); }
+            .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #1E1E1C; border-top: 1px solid rgba(224,170,132,.4); }
+            .mobile-bar a { padding: 1rem; text-align: center; color: #F6F4EF; text-decoration: none; font-weight: 600; font-size: .9rem; }
+            .mobile-bar a:first-child { background: var(--copper-grad); color: #1E1E1C; }
+            .whatsapp-float { bottom: 4.6rem; right: 1rem; }
+            footer { padding-bottom: 4.5rem; }
+            .hero-trust li { font-size: .75rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-lines .ln { animation: none; stroke-dashoffset: 0; } .hero-hex, .whatsapp-float, .marquee-track, .hero-bg { animation: none !important; }
+            .nx-rv-on .nx-rv, .nx-rv-on .editorial-card, .nx-rv-on .corridor-card, .nx-rv-on .division-card, .nx-rv-on .section-header { opacity: 1; transform: none; transition: none; }
+        }
+        /* Menú: se colapsa antes para que no se amontone con las secciones nuevas */
+        .logo span:first-of-type, .logo-badge { white-space: nowrap; }
+        .nav-links a { white-space: nowrap; }
+        .forms-container-grid > *, .form-card { min-width: 0; max-width: 100%; }
+        .form-card input, .form-card select, .form-card textarea { max-width: 100%; }
+        @media (max-width: 1380px) {
+            header { padding: 1rem 1.4rem; }
+            .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--alabaster); border-bottom: 1px solid var(--stone); flex-direction: column; padding: 1.2rem 1.5rem; gap: 1rem; align-items: flex-start; }
+            .nav-links.open { display: flex; }
+        }
+
+        /* ===== NUEVO v4: fotografía por tema, color vivo, recorridos, rotaciones y parallax ===== */
+        :root {
+            --nx-teal: #0E3B45; --nx-teal-2: #1F7A85; --nx-teal-3: #6FC3C9;
+            --nx-green: #23452A; --nx-green-2: #4F8B47; --nx-green-3: #9FD08E;
+            --nx-amber: #6E3510; --nx-amber-2: #E89A3C; --nx-amber-3: #F6C77A;
+            --nx-grad-vivo: linear-gradient(110deg, #A37456 0%, #E0AA84 40%, #F6C77A 70%, #E89A3C 100%);
+            --nx-grad-mar: linear-gradient(110deg, #1F7A85, #6FC3C9);
+        }
+        /* --- Portada: recorrido fotográfico con fundido cruzado y Ken Burns --- */
+        .hero { min-height: 92vh; perspective: 1000px; }
+        .hero-bg.nx-slides { animation: none; background: #1E1E1C; overflow: hidden; }
+        .nx-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.8s ease; transform: scale(1.04); }
+        .nx-slide.is-on { opacity: 1; }
+        .nx-slide.is-on, .nx-slide.is-out { animation: nxKB 9s ease-out forwards; }
+        .nx-slide:nth-child(2n).is-on, .nx-slide:nth-child(2n).is-out { animation-name: nxKB2; }
+        .nx-slide.is-out { opacity: 0; }
+        @keyframes nxKB { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(-2.2%, -1.6%); } }
+        @keyframes nxKB2 { from { transform: scale(1.16) translate(2%, 1.2%); } to { transform: scale(1.04) translate(0, 0); } }
+        .hero::after { background:
+            radial-gradient(ellipse at 50% 55%, rgba(20,20,19,.6) 0%, rgba(20,20,19,.15) 70%),
+            linear-gradient(180deg, rgba(20,20,19,.1) 0%, rgba(20,20,19,.3) 60%, rgba(20,20,19,.8) 100%),
+            linear-gradient(115deg, rgba(14,59,69,.6) 0%, rgba(14,59,69,.12) 45%, rgba(232,154,60,.3) 100%); }
+        .hero-content h1, .hero-content p, .hero-eyebrow { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+        .hero-content .hero-slogan { filter: drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
+        .nx-hero-ui { position: absolute; left: 0; right: 0; bottom: 1.4rem; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; padding: 0 1rem; }
+        .nx-dots { display: flex; gap: .5rem; }
+        .nx-dots button { width: 34px; height: 6px; border: 0; border-radius: 999px; background: rgba(246,244,239,.35); cursor: pointer; padding: 0; position: relative; overflow: hidden; }
+        .nx-dots button::after { content: ''; position: absolute; inset: 0; width: 0; background: var(--nx-grad-vivo); }
+        .nx-dots button.is-on::after { width: 100%; transition: width 6.5s linear; }
+        .nx-hero.is-paused .nx-dots button.is-on::after { transition: none; }
+        .nx-cap { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #F6F4EF; background: rgba(14,59,69,.55); border: 1px solid rgba(111,195,201,.45); padding: .35rem .9rem; border-radius: 999px; min-width: 15rem; text-align: center; backdrop-filter: blur(6px); }
+        .nx-cap b { color: var(--nx-amber-3); font-weight: 700; }
+        /* --- Emblema hexagonal con rotación 3D de 360° y anillos girando --- */
+        .nx-coin-wrap { position: relative; width: 150px; height: 150px; margin: 0 auto 1rem; perspective: 700px; }
+        .nx-coin { position: absolute; left: 29px; top: 24px; width: 92px; height: 101px; transform-style: preserve-3d; animation: nxSpin 16s linear infinite; }
+        .nx-coin .hero-hex { position: absolute; inset: 0; width: 92px; height: 101px; margin: 0; border-radius: 0; animation: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); filter: none; }
+        .nx-coin .nx-back { transform: rotateY(180deg); }
+        .nx-coin-wrap::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: -4px; height: 10px; border-radius: 50%; background: radial-gradient(rgba(224,170,132,.55), transparent 70%); filter: blur(2px); }
+        .nx-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: nxRot 40s linear infinite; }
+        .nx-ring.r2 { inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); animation-duration: 26s; animation-direction: reverse; }
+        @keyframes nxSpin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+        @keyframes nxRot { to { transform: rotate(360deg); } }
+        /* --- Botones y títulos con degradados más vivos --- */
+        .btn-primary { background: var(--nx-grad-vivo); background-size: 200% 100%; color: #1E1E1C; border-color: transparent; transition: background-position .6s, transform .25s, box-shadow .25s; }
+        .btn-primary:hover { background-position: 100% 0; color: #1E1E1C; }
+        .btn-secondary-hero { background: rgba(14,59,69,.55); border-color: rgba(111,195,201,.7); backdrop-filter: blur(4px); }
+        .btn-secondary-hero:hover { background: var(--nx-teal-2); border-color: var(--nx-teal-3); }
+        .nx-fill, .btn-division, .btn-service { background: var(--nx-grad-vivo) !important; background-size: 200% 100% !important; color: #1E1E1C !important; border-color: transparent !important; transition: background-position .6s, transform .25s, box-shadow .25s !important; }
+        .nx-fill:hover, .btn-division:hover, .btn-service:hover { background-position: 100% 0 !important; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(232,154,60,.28); }
+        .section-header h2::after { content: ''; display: block; width: 84px; height: 3px; margin: 1rem auto 0; border-radius: 3px; background: var(--nx-grad-vivo); }
+        .nx-faq-grid .section-header h2::after { margin-left: 0; }
+        .section-header span { background: var(--nx-grad-vivo); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+        .tag-pill { background: rgba(31,122,133,.12); color: var(--nx-teal) !important; padding: .3rem .8rem; border-radius: 999px; }
+        .editorial-card { border-top: 4px solid var(--nx-teal-2); }
+        .editorial-card:nth-child(2) { border-top-color: var(--nx-green-2); }
+        .editorial-card:nth-child(3) { border-top-color: var(--nx-amber-2); }
+        .editorial-card span { color: var(--nx-teal-2); }
+        .editorial-card:nth-child(2) span { color: var(--nx-green-2); }
+        .editorial-card:nth-child(3) span { color: #B4651C; }
+        /* Viñetas propias (no dependen de la librería de íconos externa) */
+        .corridor-list li i.fa-check, .service-box li i.fa-check { display: none; }
+        .corridor-list li::before, .service-box li::before { content: ''; flex: 0 0 9px; width: 9px; height: 10px; margin-top: .42rem; background: var(--nx-grad-vivo); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+        .service-box li { display: flex; gap: .6rem; align-items: flex-start; }
+        /* --- Secciones con fotografía de fondo, velo de color y parallax --- */
+        .nx-photo { position: relative; isolation: isolate; overflow: hidden; color: #F6F4EF; }
+        .nx-pbg { position: absolute; left: 0; right: 0; top: -14%; bottom: -14%; z-index: -2; background-size: cover; background-position: center; will-change: transform; }
+        .nx-veil { position: absolute; inset: 0; z-index: -1; }
+        .nx-v-teal .nx-veil { background: linear-gradient(120deg, rgba(14,59,69,.86) 0%, rgba(20,90,100,.7) 50%, rgba(30,30,28,.8) 100%); }
+        .nx-v-green .nx-veil { background: linear-gradient(120deg, rgba(35,69,42,.86) 0%, rgba(45,95,48,.64) 50%, rgba(14,59,69,.82) 100%); }
+        .nx-v-copper .nx-veil { background: linear-gradient(120deg, rgba(30,30,28,.84) 0%, rgba(110,62,34,.66) 55%, rgba(163,116,86,.62) 100%); }
+        .nx-v-amber .nx-veil { background: linear-gradient(120deg, rgba(110,53,16,.84) 0%, rgba(150,85,30,.55) 50%, rgba(30,30,28,.84) 100%); }
+        .nx-v-carbon .nx-veil { background: linear-gradient(160deg, rgba(20,20,19,.86) 0%, rgba(30,30,28,.72) 50%, rgba(14,59,69,.84) 100%); }
+        .nx-photo .section-header h2 { color: #FFFFFF; }
+        .nx-photo .section-header p, .nx-photo .section-header p strong { color: #E8E2D5; }
+        .nx-photo .section-header span { background: linear-gradient(110deg, #F6C77A, #E0AA84 60%, #F6C77A); -webkit-background-clip: text; background-clip: text; }
+        .nx-photo .section-header, .nx-photo > .container > .section-header { text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+        .nx-photo .section-header span { text-shadow: none; }
+        .nx-photo.portals-section, section.nx-photo#contacto, .nx-photo.nx-stone { background: #1E1E1C !important; border: 0; }
+        .nx-photo .nx-prop-info { background: rgba(246,244,239,.97); color: var(--charcoal); border-radius: 12px; padding: 1.8rem; }
+        .nx-photo .nx-prop-info h3 { color: var(--charcoal); }
+        .nx-photo .nx-faq details { background: rgba(255,255,255,.97); color: var(--charcoal); }
+        .nx-photo .leadership-banner, .nx-photo .editorial-card, .nx-photo .corridor-card, .nx-photo .division-card, .nx-photo .nx-member, .nx-photo .form-card, .nx-photo .portal-panel, .nx-photo .direct-email-banner { color: var(--charcoal); }
+        .nx-photo .leadership-banner { border-left: 4px solid transparent; border-image: var(--nx-grad-vivo) 1; border-radius: 0; }
+        .nx-photo#como-trabajamos.nx-dark { background: #1E1E1C; }
+        .nx-photo .nx-plan { background: rgba(30,30,28,.72); backdrop-filter: blur(4px); }
+        .nx-photo .nx-plan-pro { background: linear-gradient(160deg, rgba(110,53,16,.75), rgba(30,30,28,.8)); }
+        /* Separadores diagonales entre secciones */
+        .nx-cut { clip-path: polygon(0 0, 100% 3.2vw, 100% 100%, 0 calc(100% - 3.2vw)); padding-top: calc(5.5rem + 3vw) !important; padding-bottom: calc(5.5rem + 3vw) !important; margin: -1.6vw 0; }
+        .nx-cut-r { clip-path: polygon(0 3.2vw, 100% 0, 100% calc(100% - 3.2vw), 0 100%); }
+        .nx-photo > .container { padding-top: 0; padding-bottom: 0; }
+        /* Foto en las tarjetas de corredores */
+        .nx-cardphoto { height: 170px; margin: -2.4rem -2.4rem 1.6rem; border-radius: 10px 10px 0 0; background-size: cover; background-position: center; position: relative; overflow: hidden; }
+        .nx-cardphoto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(14,59,69,.55)); }
+        .corridor-card { overflow: hidden; }
+        /* --- Cifras verdaderas de la página con contador animado --- */
+        .nx-stats { background: linear-gradient(110deg, #0E3B45 0%, #1E1E1C 55%, #4A2E1E 100%); color: #F6F4EF; padding: 2.6rem 0; position: relative; overflow: hidden; }
+        .nx-stats::before { content: ''; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border: 1px solid rgba(224,170,132,.25); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); animation: nxRot 60s linear infinite; }
+        .nx-stats ul { list-style: none; max-width: 1240px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.4rem; }
+        .nx-stats li { text-align: center; display: grid; gap: .25rem; }
+        .nx-stats b { font: 600 clamp(2.6rem, 5vw, 3.6rem)/1 'Cormorant Garamond', serif; background: var(--nx-grad-vivo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nx-stats li:nth-child(2) b { background: linear-gradient(110deg, #6FC3C9, #E8F6F6); -webkit-background-clip: text; background-clip: text; }
+        .nx-stats li:nth-child(3) b { background: linear-gradient(110deg, #9FD08E, #F6C77A); -webkit-background-clip: text; background-clip: text; }
+        .nx-stats span { font-size: .85rem; color: #E8E2D5; letter-spacing: .04em; }
+        /* --- Tarjetas con inclinación 3D (tilt) y volteo al aparecer --- */
+        .divisions-row { perspective: 1200px; }
+        .division-card { transform-style: preserve-3d; will-change: transform; }
+        .nx-rv-on .division-card { opacity: 0; transform: rotateY(-80deg) !important; transform-origin: left center; transition: opacity .9s ease, transform 1.1s cubic-bezier(.16,1,.3,1) !important; }
+        .nx-rv-on .division-card.is-in { opacity: 1 !important; transform: rotateY(0deg) !important; }
+        .nx-rv-on .division-card.is-in.nx-tilting { transition: transform .15s ease-out !important; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0) !important; }
+        .division-card .division-img { position: relative; }
+        .division-card .division-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 48%, transparent 62%); transform: translateX(-120%); transition: transform .9s ease; }
+        .division-card:hover .division-img::after { transform: translateX(120%); }
+        .division-card:nth-child(1) { border-top: 4px solid var(--nx-teal-2); }
+        .division-card:nth-child(2) { border-top: 4px solid var(--nx-amber-2); }
+        .division-card:nth-child(3) { border-top: 4px solid var(--nx-green-2); }
+        /* --- Hexágonos decorativos girando --- */
+        .nx-deco { position: absolute; z-index: -1; pointer-events: none; opacity: .55; animation: nxRot 50s linear infinite; }
+        .nx-deco.d2 { animation-duration: 34s; animation-direction: reverse; opacity: .4; }
+        /* Menú: colapsa antes para que el logo y los enlaces no se toquen */
+        .nav-links { margin-left: 1.5rem; }
+        @media (max-width: 1520px) {
+            header { padding: 1rem 1.4rem; }
+            .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; margin-left: 0; background: var(--alabaster); border-bottom: 1px solid var(--stone); flex-direction: column; padding: 1.2rem 1.5rem; gap: 1rem; align-items: flex-start; }
+            .nav-links.open { display: flex; }
+        }
+        @media (max-width: 860px) { .nx-stats ul { grid-template-columns: repeat(2, minmax(0,1fr)); } .nx-deco { display: none; } }
+        @media (max-width: 380px) { .logo-badge { display: none; } }
+        @media (max-width: 600px) {
+            .logo { font-size: 1.05rem; letter-spacing: .14em; gap: .5rem; min-width: 0; } .logo-badge { font-size: .58rem; padding: .15rem .45rem; } .menu-toggle { flex: 0 0 auto; }
+            .nx-cut, .nx-cut-r { clip-path: none; margin: 0; padding-top: 3.8rem !important; padding-bottom: 3.8rem !important; }
+            .nx-cap { min-width: 0; font-size: .68rem; }
+            .nx-hero-ui { bottom: .8rem; }
+            .hero { padding-bottom: 4.5rem; }
+            .nx-coin-wrap { transform: scale(.82); margin-bottom: 0; }
+            .nx-cardphoto { margin: -2.4rem -2.4rem 1.4rem; height: 140px; }
+            .nx-photo .nx-prop-info { padding: 1.3rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .nx-slide, .nx-slide.is-on, .nx-slide.is-out, .nx-coin, .nx-ring, .nx-deco, .nx-stats::before { animation: none !important; transition: none !important; }
+            .nx-pbg { transform: none !important; }
+            .nx-rv-on .division-card { opacity: 1; transform: none !important; transition: none !important; }
+            .nx-dots button.is-on::after { transition: none; }
+        }
+
     </style>
 </head>
 <body>
     <!-- Encabezado fijo -->
     <header>
         <a href="#" class="logo">
+            <img src="data:image/jpeg;base64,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" alt="" class="logo-hex" width="34" height="37">
             <span>NEXUS Intech</span>
             <span class="logo-badge">CO &bull; US</span>
         </a>
         <button type="button" class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Abrir menú">
-            <i class="fa-solid fa-bars"></i>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
         <ul class="nav-links" id="navLinks">
             <li><a href="#institucional" onclick="closeMobileMenu()">Nosotros</a></li>
             <li><a href="#cobertura-internacional" onclick="closeMobileMenu()">Colombia &amp; EE. UU.</a></li>
             <li><a href="#portales" onclick="closeMobileMenu()">Divisiones</a></li>
+            <li><a href="#propiedades" onclick="closeMobileMenu()">Propiedades</a></li>
+            <li><a href="#como-trabajamos" onclick="closeMobileMenu()">Cómo trabajamos</a></li>
+            <li><a href="#aliados" onclick="closeMobileMenu()">Aliados</a></li>
             <li><a href="#contacto" class="nav-cta" onclick="closeMobileMenu()">Negociar / Contacto</a></li>
         </ul>
     </header>
 
     <!-- Portada principal -->
     <section class="hero">
-        <div class="hero-bg"></div>
+        <div class="hero-bg nx-slides" id="nxSlides" aria-hidden="true">
+            <div class="nx-slide is-on" data-cap="Inmobiliaria" style="background-image: url('assets/casa-moderna.jpg');"></div>
+            <div class="nx-slide" data-cap="Construcción" style="background-image: url('assets/gruas-obra.jpg');"></div>
+            <div class="nx-slide" data-cap="Ingeniería y Tecnología" style="background-image: url('assets/ingenieria-planos.jpg');"></div>
+            <div class="nx-slide" data-cap="Proyectos en toda Colombia" style="background-image: url('assets/terreno-campo.jpg');"></div>
+            <div class="nx-slide" data-cap="Conexión con Estados Unidos" style="background-image: url('assets/torre-edificio.jpg');"></div>
+        </div>
+        <svg class="hero-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#E0AA84" stroke-width="1.2"><path class="ln" d="M-50 520 L380 160 L820 160 L1250 520"/><path class="ln" d="M-50 610 L300 300 L900 300 L1250 610"/><path class="ln" d="M120 -20 L120 720"/><path class="ln" d="M1080 -20 L1080 720"/><path class="ln" d="M600 -20 L600 140"/><path class="ln" d="M-50 120 L1250 120"/></g></svg>
         <div class="hero-content">
+            <div class="nx-coin-wrap"><svg class="nx-ring" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 92,26 92,74 50,98 8,74 8,26" fill="none" stroke="#E0AA84" stroke-width=".8" stroke-dasharray="2 3"/></svg><svg class="nx-ring r2" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 92,26 92,74 50,98 8,74 8,26" fill="none" stroke="#6FC3C9" stroke-width=".6" stroke-dasharray="12 4"/></svg><div class="nx-coin"><img src="data:image/jpeg;base64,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" alt="NEXUS Intech" class="hero-hex" width="92" height="101"><img src="data:image/jpeg;base64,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" alt="" class="hero-hex nx-back" width="92" height="101"></div></div>
             <span class="hero-eyebrow">Ingeniero Diego Hoyos &bull; Project Manager &amp; CEO</span>
+            <p class="hero-slogan">Del primer cálculo a la última llave.</p>
             <h1>Ingeniería, Arquitectura y Gestión Patrimonial</h1>
             <p>Operación en Toda Colombia &bull; Conexión Directa en Estados Unidos &bull; Venta y Negociación de Proyectos</p>
             <div class="hero-actions">
@@ -1333,11 +1634,22 @@
                     <i class="fa-solid fa-handshake"></i> Negociar o Cotizar Proyecto
                 </a>
             </div>
+            <ul class="hero-trust">
+                <li>Inmobiliaria, construcción e ingeniería en un solo lugar</li>
+                <li>Aliados verificados</li>
+                <li>Un solo responsable por proyecto</li>
+                <li>Colombia &bull; EE. UU.</li>
+            </ul>
         </div>
     </section>
 
+    <div class="marquee" aria-label="Servicios NEXUS"><div class="marquee-track"><span>Compra y venta</span><span>Arrendamiento</span><span>Obras civiles</span><span>Remodelación</span><span>Alquiler de equipos</span><span>Ingeniería estructural</span><span>Topografía</span><span>Drones</span><span>Modelado BIM</span><span>Renders 3D</span><span>Licencias y permisos</span><span>Supervisión de obra</span><span>Análisis de viabilidad</span><span>Venta de proyectos en EE. UU.</span><span>Compra y venta</span><span>Arrendamiento</span><span>Obras civiles</span><span>Remodelación</span><span>Alquiler de equipos</span><span>Ingeniería estructural</span><span>Topografía</span><span>Drones</span><span>Modelado BIM</span><span>Renders 3D</span><span>Licencias y permisos</span><span>Supervisión de obra</span><span>Análisis de viabilidad</span><span>Venta de proyectos en EE. UU.</span></div></div>
+
+    <div class="nx-stats" aria-label="NEXUS en cifras"><ul><li><b data-nx-count="3">3</b><span>unidades estratégicas</span></li><li><b data-nx-count="11">11</b><span>líneas de ingeniería y tecnología</span></li><li><b data-nx-count="7">7</b><span>etapas, del primer cálculo a la llave</span></li><li><b data-nx-count="2">2</b><span>países: Colombia y EE. UU.</span></li></ul></div>
+
     <!-- Sección institucional -->
-    <div class="container" id="institucional">
+    <section class="nx-photo nx-v-teal nx-cut" id="institucional"><div class="nx-pbg" style="background-image: url('assets/planos-arquitectura.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div><svg class="nx-deco" style="right:-90px;top:8%;width:320px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 92,26 92,74 50,98 8,74 8,26" fill="none" stroke="#E0AA84" stroke-width=".6" stroke-dasharray="3 2"/></svg><svg class="nx-deco d2" style="left:-70px;bottom:6%;width:220px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 92,26 92,74 50,98 8,74 8,26" fill="none" stroke="#6FC3C9" stroke-width=".7"/></svg>
+    <div class="container">
         <div class="section-header">
             <span>Presentación Institucional</span>
             <h2>NEXUS Intech</h2>
@@ -1373,9 +1685,11 @@
             </a>
         </div>
     </div>
+    </section>
 
     <!-- Alcance geográfico: Colombia y EE. UU. -->
-    <div class="container" id="cobertura-internacional" style="padding-top: 0;">
+    <section class="nx-photo nx-v-green nx-cut nx-cut-r" id="cobertura-internacional"><div class="nx-pbg" style="background-image: url('assets/ciudad-aerea.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div>
+    <div class="container">
         <div class="section-header">
             <span>Alcance Geográfico y Comercial</span>
             <h2>Operación en Todo Colombia y Conexión en Estados Unidos</h2>
@@ -1384,6 +1698,7 @@
 
         <div class="corridor-grid">
             <div class="corridor-card">
+                <div class="nx-cardphoto" style="background-image: url('assets/terreno-campo.jpg');" aria-hidden="true"></div>
                 <span class="tag-pill">Corredor 01 / Nacional</span>
                 <h3>Cobertura en Todo Colombia</h3>
                 <p>Atención y coordinación para clientes, propietarios, constructoras y aliados en todo el territorio colombiano, con base operativa y experiencia en Villavicencio / Meta y articulación nacional.</p>
@@ -1395,6 +1710,7 @@
             </div>
 
             <div class="corridor-card">
+                <div class="nx-cardphoto" style="background-image: url('assets/torre-edificio.jpg');" aria-hidden="true"></div>
                 <span class="tag-pill">Corredor 02 / Internacional</span>
                 <h3>Conexión y Venta de Proyectos en EE. UU.</h3>
                 <p>Canal directo para ofrecer servicios de ingeniería, consultoría técnica, gestión de proyectos, modelado BIM y negociación/venta de proyectos inmobiliarios o constructivos a clientes en Estados Unidos.</p>
@@ -1406,9 +1722,10 @@
             </div>
         </div>
     </div>
+    </section>
 
     <!-- Divisiones estratégicas -->
-    <section class="portals-section" id="portales">
+    <section class="portals-section nx-photo nx-v-copper nx-cut" id="portales"><div class="nx-pbg" style="background-image: url('assets/obra-estructura.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div>
         <div class="container" style="padding: 0 2rem;">
             <div class="section-header" style="margin-bottom: 3rem;">
                 <span>Unidades Estratégicas</span>
@@ -1418,7 +1735,7 @@
 
             <div class="divisions-row">
                 <div class="division-card">
-                    <div class="division-img" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="division-img" style="background-image: url('assets/casa-lujo.jpg');"></div>
                     <div class="division-body">
                         <div>
                             <h3>01. Inmobiliaria</h3>
@@ -1431,11 +1748,11 @@
                 </div>
 
                 <div class="division-card">
-                    <div class="division-img" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="division-img" style="background-image: url('assets/obra-estructura.jpg');"></div>
                     <div class="division-body">
                         <div>
                             <h3>02. Construcción</h3>
-                            <p>Ejecución de obras civiles, alquiler de equipos de construcción con imagen difuminada y personal capacitado con certificación SST y alturas.</p>
+                            <p>Ejecución de obras civiles, alquiler de equipos de construcción y personal capacitado con certificación SST y alturas a través de contratistas aliados.</p>
                         </div>
                         <button type="button" class="btn-division" onclick="openDivisionPanel('panel-construccion')">
                             <i class="fa-solid fa-helmet-safety"></i> Ver Construcción
@@ -1444,7 +1761,7 @@
                 </div>
 
                 <div class="division-card">
-                    <div class="division-img" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="division-img" style="background-image: url('assets/planos-arquitectura.jpg');"></div>
                     <div class="division-body">
                         <div>
                             <h3>03. Ingeniería y Tecnología</h3>
@@ -1503,7 +1820,7 @@
                     <div class="service-box">
                         <div>
                             <h4>Alquiler de Equipos</h4>
-                            <p>Disponibilidad de sistemas modulares y equipos de encofrado, maquinaria y andamios con botones de imagen difuminada para respaldar cada fase de obra.</p>
+                            <p>Disponibilidad de sistemas modulares y equipos de encofrado, maquinaria y andamios para respaldar cada fase de obra.</p>
                             <ul>
                                 <li><i class="fa-solid fa-check"></i> Sistemas modulares y equipos de encofrado</li>
                                 <li><i class="fa-solid fa-check"></i> Maquinaria para obra civil</li>
@@ -1518,7 +1835,7 @@
                     <div class="service-box">
                         <div>
                             <h4>Personal Capacitado</h4>
-                            <p>Vinculación y disponibilidad de personal de campo y cuadrillas con certificación SST y trabajo en alturas para ejecución segura.</p>
+                            <p>Vinculación, a través de contratistas aliados, de personal de campo y cuadrillas con certificación SST y trabajo en alturas para ejecución segura.</p>
                             <ul>
                                 <li><i class="fa-solid fa-check"></i> Maestros de obra</li>
                                 <li><i class="fa-solid fa-check"></i> Oficiales calificados</li>
@@ -1549,8 +1866,169 @@
         </div>
     </section>
 
+    <!-- ===== NUEVO v3: Propiedades destacadas ===== -->
+    <section class="nx-sec nx-photo nx-v-amber nx-cut nx-cut-r" id="propiedades"><div class="nx-pbg" style="background-image: url('assets/interior-moderno.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div>
+        <div class="nx-wrap">
+            <div class="section-header nx-rv">
+                <span>NEXUS Inmobiliaria</span>
+                <h2>Propiedades destacadas</h2>
+                <p>Inmuebles verificados, con ficha completa y acompañamiento de principio a fin. Visitas con cita previa.</p>
+            </div>
+            <div class="nx-prop">
+                <div class="nx-prop-media nx-rv">
+                    <svg viewBox="0 0 640 420" role="img" aria-label="Ilustración de la residencia con azotea">
+                        <defs>
+                            <linearGradient id="nxSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a28"/><stop offset="1" stop-color="#1E1E1C"/></linearGradient>
+                            <linearGradient id="nxCu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0AA84"/><stop offset="1" stop-color="#A37456"/></linearGradient>
+                        </defs>
+                        <rect width="640" height="420" fill="url(#nxSky)"/>
+                        <g stroke="#E0AA84" stroke-opacity=".12">
+                            <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M0 360H640"/>
+                            <path d="M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/>
+                        </g>
+                        <rect x="0" y="352" width="640" height="68" fill="#151514"/>
+                        <rect x="150" y="150" width="340" height="202" fill="#F6F4EF"/>
+                        <rect x="150" y="150" width="340" height="202" fill="url(#nxCu)" opacity=".08"/>
+                        <rect x="136" y="134" width="368" height="18" fill="url(#nxCu)"/>
+                        <rect x="200" y="96" width="240" height="38" fill="none" stroke="url(#nxCu)" stroke-width="3"/>
+                        <path d="M210 104h220" stroke="#E0AA84" stroke-width="2" stroke-dasharray="6 8"/>
+                        <rect x="180" y="190" width="90" height="70" fill="#2b2a28"/>
+                        <rect x="370" y="190" width="90" height="70" fill="#2b2a28"/>
+                        <path d="M225 190v70M180 225h90M415 190v70M370 225h90" stroke="#E0AA84" stroke-width="2"/>
+                        <rect x="288" y="250" width="64" height="102" fill="#9C6C4E"/>
+                        <circle cx="340" cy="304" r="3" fill="#F6F4EF"/>
+                        <rect x="110" y="340" width="420" height="12" fill="#3a3834"/>
+                        <g fill="#4d6b4a"><circle cx="118" cy="322" r="22"/><circle cx="526" cy="318" r="26"/><circle cx="100" cy="334" r="16"/></g>
+                    </svg>
+                    <span class="nx-badge">Disponible</span>
+                    <span class="nx-note-photo">Fotos reales en preparación</span>
+                </div>
+                <div class="nx-prop-info nx-rv">
+                    <span class="nx-kicker">Villavicencio, Meta &bull; Casa</span>
+                    <h3>Residencia Contemporánea con Azotea</h3>
+                    <ul class="nx-specs">
+                        <li><b>2</b> habitaciones</li>
+                        <li><b>Patio</b> frontal</li>
+                        <li><b>Cocina</b> integral nueva</li>
+                        <li><b>Azotea</b> habitable</li>
+                    </ul>
+                    <p>Recién remodelada, en entorno residencial tranquilo, con conectividad rápida a vías principales, comercio, colegios y servicios esenciales.</p>
+                    <p class="nx-price">$165.000.000 <small>COP &bull; valor de referencia</small></p>
+                    <div class="nx-actions">
+                        <button type="button" class="nx-btn nx-fill" onclick="openQuoteModal('Inmobiliaria — Residencia Contemporánea con Azotea', 'NEXUS Inmobiliaria')">Agendar visita</button>
+                        <button type="button" class="nx-btn nx-ghost" onclick="openDivisionPanel('panel-inmobiliaria')">Ver catálogo completo</button>
+                    </div>
+                    <div class="nx-owner">
+                        <b>¿Tienes una propiedad para vender o arrendar?</b>
+                        <span>Publícala con NEXUS: ficha profesional, fotos, compradores calificados y acompañamiento legal.</span>
+                        <a href="#contacto" class="nx-link">Publicar mi propiedad &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NUEVO v3: Cómo trabajamos ===== -->
+    <section class="nx-sec nx-dark nx-photo nx-v-carbon nx-cut" id="como-trabajamos"><div class="nx-pbg" style="background-image: url('assets/maquinaria-excavacion.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div><svg class="nx-deco" style="right:-90px;top:8%;width:320px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 92,26 92,74 50,98 8,74 8,26" fill="none" stroke="#E0AA84" stroke-width=".6" stroke-dasharray="3 2"/></svg><svg class="nx-deco d2" style="left:-70px;bottom:6%;width:220px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 92,26 92,74 50,98 8,74 8,26" fill="none" stroke="#6FC3C9" stroke-width=".7"/></svg>
+        <div class="nx-wrap">
+            <div class="section-header nx-rv">
+                <span>Todo en uno</span>
+                <h2>Del primer cálculo a la última llave</h2>
+                <p>Un solo contacto para todo tu proyecto. Cada etapa la ejecuta un profesional o aliado verificado; NEXUS coordina, supervisa y responde.</p>
+            </div>
+            <ol class="nx-route" id="nxRoute">
+                <li class="nx-rv"><i>1</i><b>Consulta express</b><em>en 1 hora</em><span>Un ingeniero estructural o arquitecto revisa tu idea en vivo.</span></li>
+                <li class="nx-rv"><i>2</i><b>Estudios y análisis</b><em>días</em><span>Suelos, cálculos, topografía, viabilidad y presupuesto.</span></li>
+                <li class="nx-rv"><i>3</i><b>Diseño y documentos</b><em>semanas</em><span>Planos, BIM, renders, contratos y documentos del proyecto.</span></li>
+                <li class="nx-rv"><i>4</i><b>Licencias y permisos</b><em>según curaduría</em><span>Trámites con profesionales habilitados.</span></li>
+                <li class="nx-rv"><i>5</i><b>Construcción</b><em>por etapas</em><span>Contratistas, equipos y materiales de la red NEXUS.</span></li>
+                <li class="nx-rv"><i>6</i><b>Supervisión en tiempo real</b><em>reporte diario</em><span>Avance, fotos y control de calidad cada día, también desde EE. UU.</span></li>
+                <li class="nx-rv"><i>7</i><b>Entrega, venta o renta</b><em>llave en mano</em><span>Recibes tu inmueble, o lo vendemos o rentamos por ti.</span></li>
+            </ol>
+            <div class="nx-plans">
+                <div class="nx-plan nx-rv">
+                    <span class="nx-kicker">Para necesidades puntuales</span>
+                    <h3>NEXUS Conecta</h3>
+                    <p>Te conectamos con el aliado verificado que necesitas: un agente, un equipo, una asesoría o un contratista. Hacemos seguimiento hasta que quedes satisfecho.</p>
+                    <a href="#contacto" class="nx-link">Solicitar conexión &rarr;</a>
+                </div>
+                <div class="nx-plan nx-plan-pro nx-rv">
+                    <span class="nx-kicker">Gama alta &bull; proyecto completo</span>
+                    <h3>NEXUS Gestiona</h3>
+                    <p>Coordinamos todo tu proyecto con un solo responsable: aliados, cronograma, control de calidad y reportes diarios. Ideal si inviertes o construyes desde Estados Unidos.</p>
+                    <a href="#contacto" class="nx-link">Hablar con dirección &rarr;</a>
+                </div>
+            </div>
+            <p class="nx-small">Los tiempos son metas de servicio y dependen del alcance y de la disponibilidad de los aliados. Licencias, diseños y estudios los firman profesionales habilitados.</p>
+        </div>
+    </section>
+
+    <!-- ===== NUEVO v3: Equipo y red de aliados ===== -->
+    <section class="nx-sec nx-photo nx-v-copper nx-cut nx-cut-r" id="aliados"><div class="nx-pbg" style="background-image: url('assets/apreton-manos.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div>
+        <div class="nx-wrap">
+            <div class="section-header nx-rv">
+                <span>Equipo y Red de Aliados</span>
+                <h2>Profesionales que dan la cara por tu proyecto</h2>
+                <p>Un equipo directivo de ingenieros civiles y una red de aliados verificados en cada especialidad.</p>
+            </div>
+            <div class="nx-team">
+                <div class="nx-member nx-rv">
+                    <img src="data:image/jpeg;base64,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" alt="" width="56" height="62">
+                    <b>Ing. Diego Hoyos</b>
+                    <span>Fundador &bull; CEO y Project Manager</span>
+                    <p>Dirección general, estrategia y conexión Colombia &ndash; Estados Unidos.</p>
+                </div>
+                <div class="nx-member nx-rv">
+                    <svg viewBox="0 0 56 62" aria-hidden="true"><polygon points="28,2 54,16 54,46 28,60 2,46 2,16" fill="none" stroke="#A37456" stroke-width="2"/><path d="M16 42h24M20 42V28l8-7 8 7v14" fill="none" stroke="#A37456" stroke-width="2"/></svg>
+                    <b>Dirección de Construcción</b>
+                    <span>Ingeniero civil &bull; contratista</span>
+                    <p>Ejecución de obras, contratistas, calidad y cumplimiento de cronogramas.</p>
+                </div>
+                <div class="nx-member nx-rv">
+                    <svg viewBox="0 0 56 62" aria-hidden="true"><polygon points="28,2 54,16 54,46 28,60 2,46 2,16" fill="none" stroke="#A37456" stroke-width="2"/><path d="M19 18h14l5 5v21H19zM24 30h10M24 36h10" fill="none" stroke="#A37456" stroke-width="2"/></svg>
+                    <b>Dirección de Permisos y Riesgo</b>
+                    <span>Ingeniero civil &bull; gestión del riesgo</span>
+                    <p>Licencias, permisos, documentación técnica y gestión del riesgo de desastres.</p>
+                </div>
+                <div class="nx-member nx-rv">
+                    <svg viewBox="0 0 56 62" aria-hidden="true"><polygon points="28,2 54,16 54,46 28,60 2,46 2,16" fill="none" stroke="#A37456" stroke-width="2"/><circle cx="20" cy="30" r="4" fill="#A37456"/><circle cx="36" cy="24" r="4" fill="#A37456"/><circle cx="36" cy="40" r="4" fill="#A37456"/><path d="M20 30l16-6M20 30l16 10" stroke="#A37456" stroke-width="2"/></svg>
+                    <b>Red operativa</b>
+                    <span>Maestros de obra y grandes contratistas</span>
+                    <p>Capacidad de ejecución desde remodelaciones hasta megaproyectos.</p>
+                </div>
+            </div>
+            <div class="nx-allies nx-rv">
+                <div>
+                    <h3>Únete a la Red de Aliados NEXUS</h3>
+                    <p>Ingenieros, arquitectos, maestros de obra, contratistas, empresas de alquiler de equipos y maquinaria, proveedores de materiales y agentes inmobiliarios. <b>Ingreso sin costo</b>: ganas por cada proyecto cerrado y NEXUS cobra su comisión solo cuando tú cobras.</p>
+                    <div class="nx-chips"><span>Ingenieros</span><span>Arquitectos</span><span>Maestros de obra</span><span>Contratistas</span><span>Equipos y maquinaria</span><span>Materiales</span><span>Agentes inmobiliarios</span></div>
+                </div>
+                <a href="#contacto" class="nx-btn nx-fill">Quiero ser aliado</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NUEVO v3: Preguntas frecuentes ===== -->
+    <section class="nx-sec nx-stone nx-photo nx-v-teal nx-cut" id="preguntas"><div class="nx-pbg" style="background-image: url('assets/reunion-negocios.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div>
+        <div class="nx-wrap nx-faq-grid">
+            <div class="section-header nx-rv" style="text-align:left;margin:0">
+                <span>Preguntas frecuentes</span>
+                <h2>Lo que nos preguntan antes de empezar</h2>
+                <p>¿No encuentras tu respuesta? Escríbenos por WhatsApp y te respondemos el mismo día.</p>
+            </div>
+            <div class="nx-faq">
+                <details class="nx-rv"><summary>¿Qué significa que NEXUS sea "todo en uno"?</summary><p>Que encuentras en un solo lugar la compra, venta o arriendo de inmuebles, la construcción y remodelación, la ingeniería, los equipos y los trámites. Tienes un solo contacto y un responsable que coordina a todos los profesionales.</p></details>
+                <details class="nx-rv"><summary>¿Puedo tener una consulta con un ingeniero en una hora?</summary><p>Sí, es nuestra meta de servicio: agendamos una consulta en vivo, presencial o por videollamada, con un ingeniero estructural o arquitecto de la red, según disponibilidad.</p></details>
+                <details class="nx-rv"><summary>Vivo en Estados Unidos, ¿puedo construir o invertir en Colombia?</summary><p>Sí. Con NEXUS Gestiona coordinamos tu proyecto y recibes reportes con fotos y video, así sigues tu obra o inversión sin viajar.</p></details>
+                <details class="nx-rv"><summary>¿Quién firma los diseños, estudios y licencias?</summary><p>Profesionales con matrícula vigente en Colombia (ingenieros y arquitectos habilitados). NEXUS coordina el proceso y la documentación.</p></details>
+                <details class="nx-rv"><summary>¿Cómo se verifica a los aliados?</summary><p>Revisamos documentos, tarjeta profesional o certificados, referencias de clientes y portafolio. Cada cliente califica al aliado después de cada proyecto.</p></details>
+                <details class="nx-rv"><summary>¿Cuánto cuesta cotizar?</summary><p>Solicitar una cotización no tiene costo. Los estudios técnicos y las consultas especializadas se cotizan según su alcance antes de empezar.</p></details>
+            </div>
+        </div>
+    </section>
+
     <!-- Formularios principales de contacto y negociación -->
-    <section style="background: var(--stone); padding: 5.5rem 0;" id="contacto">
+    <section class="nx-photo nx-v-green nx-cut-end" style="background: var(--stone); padding: 5.5rem 0;" id="contacto"><div class="nx-pbg" style="background-image: url('assets/equipo-trabajo.jpg');" aria-hidden="true"></div><div class="nx-veil" aria-hidden="true"></div>
         <div class="container" style="padding-top: 0; padding-bottom: 0;">
             <div class="section-header">
                 <span>Contacto, Negociación y Oportunidades</span>
@@ -1767,7 +2245,7 @@
 
             <div class="visual-choice-grid">
                 <button type="button" class="visual-choice-btn" onclick="selectVisualChoice('Ejecución de Obras Civiles — Construcción', 'Construcción')">
-                    <div class="choice-photo" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=85');"></div>
+                    <div class="choice-photo" style="background-image: url('assets/obra-trabajadores.jpg');"></div>
                     <div class="choice-overlay"></div>
                     <div class="choice-content">
                         <span class="choice-badge">Obra en Campo</span>
@@ -1777,7 +2255,7 @@
                 </button>
 
                 <button type="button" class="visual-choice-btn" onclick="selectVisualChoice('Ejecución de Obras Civiles — Planeación', 'Construcción')">
-                    <div class="choice-photo" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85');"></div>
+                    <div class="choice-photo" style="background-image: url('assets/gerencia-planeacion.jpg');"></div>
                     <div class="choice-overlay"></div>
                     <div class="choice-content">
                         <span class="choice-badge">Estructuración</span>
@@ -1787,7 +2265,7 @@
                 </button>
 
                 <button type="button" class="visual-choice-btn" onclick="selectVisualChoice('Ejecución de Obras Civiles — Licencias', 'Construcción')">
-                    <div class="choice-photo" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85');"></div>
+                    <div class="choice-photo" style="background-image: url('assets/legal-documentos.jpg');"></div>
                     <div class="choice-overlay"></div>
                     <div class="choice-content">
                         <span class="choice-badge">Trámites y Normativa</span>
@@ -1806,12 +2284,12 @@
             <div class="modal-header-block">
                 <span>NEXUS Construcción &bull; Recuadro Emergente</span>
                 <h3>Alquiler de Equipos</h3>
-                <p>Elige la categoría de equipos con imagen difuminada para abrir el formulario de cotización/negociación preseleccionado.</p>
+                <p>Elige la categoría de equipos para abrir el formulario de cotización/negociación preseleccionado.</p>
             </div>
 
             <div class="visual-choice-grid">
                 <button type="button" class="visual-choice-btn blurred-style" onclick="selectVisualChoice('Alquiler de Equipos — Sistemas modulares y equipos de encofrado', 'Alquiler de Equipos')">
-                    <div class="choice-photo" style="background-image: url('https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=900&q=85');"></div>
+                    <div class="choice-photo" style="background-image: url('assets/estructura-nocturna.jpg');"></div>
                     <div class="choice-overlay"></div>
                     <div class="choice-content">
                         <span class="choice-badge">Encofrado</span>
@@ -1821,7 +2299,7 @@
                 </button>
 
                 <button type="button" class="visual-choice-btn blurred-style" onclick="selectVisualChoice('Alquiler de Equipos — Maquinaria', 'Alquiler de Equipos')">
-                    <div class="choice-photo" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=85');"></div>
+                    <div class="choice-photo" style="background-image: url('assets/ingeniero-computador.jpg');"></div>
                     <div class="choice-overlay"></div>
                     <div class="choice-content">
                         <span class="choice-badge">Equipos de Obra</span>
@@ -1831,7 +2309,7 @@
                 </button>
 
                 <button type="button" class="visual-choice-btn blurred-style" onclick="selectVisualChoice('Alquiler de Equipos — Andamios', 'Alquiler de Equipos')">
-                    <div class="choice-photo" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85');"></div>
+                    <div class="choice-photo" style="background-image: url('assets/planos-arquitectura.jpg');"></div>
                     <div class="choice-overlay"></div>
                     <div class="choice-content">
                         <span class="choice-badge">Altura y Acceso</span>
@@ -1939,10 +2417,15 @@
 
     <!-- Botón flotante de WhatsApp -->
     <a href="https://wa.me/14155899579?text=Hola%20NEXUS%20Intech%20(nexusintech2026%40gmail.com)%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios%20o%20proyectos%20(Colombia%20%2F%20EE.%20UU.)." target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp +1 415 589 9579" title="WhatsApp NEXUS Intech: +1 415 589 9579">
-        <i class="fa-brands fa-whatsapp"></i>
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
     </a>
 
     <!-- Pie de página oscuro -->
+    <div class="mobile-bar">
+        <a href="#contacto">Cotizar proyecto</a>
+        <a href="https://wa.me/14155899579?text=Hola%20NEXUS%20Intech%2C%20deseo%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+
     <footer>
         <div class="footer-content">
             <div class="footer-col">
@@ -1977,7 +2460,7 @@
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 NEXUS Intech &bull; Ingeniero Diego Hoyos (Project Manager, CEO) &bull; nexusintech2026@gmail.com &bull; WhatsApp: +1 415 589 9579. Colombia &amp; Estados Unidos.</p>
-            <p>Ingeniería &bull; Arquitectura &bull; Gestión Patrimonial</p>
+            <p>Del primer cálculo a la última llave &bull; Ingeniería &bull; Arquitectura &bull; Gestión Patrimonial</p>
         </div>
     </footer>
 
@@ -2013,31 +2496,32 @@
 
         // Catálogo inmobiliario (sin precios públicos)
         const properties = [
-            { id: 1, type: 'casa', title: 'Residencia Barzal Alto', location: 'Villavicencio, Meta — Colombia', desc: 'Vivienda de diseño contemporáneo con distribución funcional y zonas sociales.', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80', tag: 'Venta' },
-            { id: 2, type: 'casa', title: 'Vivienda La Primavera', location: 'Vía Catama, Villavicencio — Colombia', desc: 'Espacios amplios, iluminación natural y entorno residencial consolidado.', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80', tag: 'Venta' },
-            { id: 3, type: 'apartamento', title: 'Apartamento Panorama', location: 'Centro, Villavicencio — Colombia', desc: 'Ubicación urbana estratégica con buena ventilación y acceso rápido a servicios.', img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80', tag: 'Venta' },
-            { id: 4, type: 'apartamento', title: 'Apartamento Altavista', location: 'Villavicencio — Colombia', desc: 'Distribución práctica, seguridad y cercanía a corredores principales.', img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=700&q=80', tag: 'Alquiler' },
-            { id: 5, type: 'finca', title: 'Finca El Encanto', location: 'Guayuriba, Villavicencio — Colombia', desc: 'Predio rural con áreas productivas, zonas verdes y acceso vehicular.', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80', tag: 'Venta' },
-            { id: 6, type: 'finca', title: 'Finca San Francisco', location: 'Vía Puerto López, Meta — Colombia', desc: 'Terreno amplio con espacios recreativos y proyección agropecuaria.', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80', tag: 'Venta' },
-            { id: 7, type: 'lote', title: 'Lote Corredor Vial', location: 'Anillo Vial, Meta — Colombia', desc: 'Terreno con frente sobre vía y potencial para desarrollo comercial, logístico o de servicios.', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80', tag: 'Venta' },
-            { id: 8, type: 'lote', title: 'Lote Quintas de la Sabana', location: 'Vía Acacías, Meta — Colombia', desc: 'Lote en sector residencial con disponibilidad para proyecto constructivo.', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80', tag: 'Venta' },
-            { id: 9, type: 'local', title: 'Local Comercial Centro', location: 'Villavicencio — Colombia', desc: 'Espacio comercial adaptable para atención al público, oficina o comercio.', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80', tag: 'Comercial' },
-            { id: 10, type: 'alquiler', title: 'Vivienda en Arrendamiento', location: 'Quintas de San Fernando, Colombia', desc: 'Inmueble disponible para arrendamiento con gestión y acompañamiento de NEXUS Intech.', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80', tag: 'Alquiler' }
+            { id: 0, type: 'casa', featured: true, title: 'Residencia Contemporánea con Azotea', location: 'Villavicencio, Meta — Colombia', desc: '2 habitaciones, patio frontal, cocina integral nueva, recién remodelada y zona de azotea. Valor de referencia: $165.000.000 COP.', img: '', tag: 'Disponible' },
+            { id: 1, type: 'casa', title: 'Residencia Barzal Alto', location: 'Villavicencio, Meta — Colombia', desc: 'Vivienda de diseño contemporáneo con distribución funcional y zonas sociales.', img: 'assets/casa-lujo.jpg', tag: 'Venta' },
+            { id: 2, type: 'casa', title: 'Vivienda La Primavera', location: 'Vía Catama, Villavicencio — Colombia', desc: 'Espacios amplios, iluminación natural y entorno residencial consolidado.', img: 'assets/casa-moderna.jpg', tag: 'Venta' },
+            { id: 3, type: 'apartamento', title: 'Apartamento Panorama', location: 'Centro, Villavicencio — Colombia', desc: 'Ubicación urbana estratégica con buena ventilación y acceso rápido a servicios.', img: 'assets/edificio-apartamentos.jpg', tag: 'Venta' },
+            { id: 4, type: 'apartamento', title: 'Apartamento Altavista', location: 'Villavicencio — Colombia', desc: 'Distribución práctica, seguridad y cercanía a corredores principales.', img: 'assets/apartamento-interior.jpg', tag: 'Alquiler' },
+            { id: 5, type: 'finca', title: 'Finca El Encanto', location: 'Guayuriba, Villavicencio — Colombia', desc: 'Predio rural con áreas productivas, zonas verdes y acceso vehicular.', img: 'assets/terreno-campo.jpg', tag: 'Venta' },
+            { id: 6, type: 'finca', title: 'Finca San Francisco', location: 'Vía Puerto López, Meta — Colombia', desc: 'Terreno amplio con espacios recreativos y proyección agropecuaria.', img: 'assets/casa-residencia.jpg', tag: 'Venta' },
+            { id: 7, type: 'lote', title: 'Lote Corredor Vial', location: 'Anillo Vial, Meta — Colombia', desc: 'Terreno con frente sobre vía y potencial para desarrollo comercial, logístico o de servicios.', img: 'assets/terreno-campo.jpg', tag: 'Venta' },
+            { id: 8, type: 'lote', title: 'Lote Quintas de la Sabana', location: 'Vía Acacías, Meta — Colombia', desc: 'Lote en sector residencial con disponibilidad para proyecto constructivo.', img: 'assets/terreno-campo.jpg', tag: 'Venta' },
+            { id: 9, type: 'local', title: 'Local Comercial Centro', location: 'Villavicencio — Colombia', desc: 'Espacio comercial adaptable para atención al público, oficina o comercio.', img: 'assets/oficina.jpg', tag: 'Comercial' },
+            { id: 10, type: 'alquiler', title: 'Vivienda en Arrendamiento', location: 'Quintas de San Fernando, Colombia', desc: 'Inmueble disponible para arrendamiento con gestión y acompañamiento de NEXUS Intech.', img: 'assets/interior-moderno.jpg', tag: 'Alquiler' }
         ];
 
         // 11 líneas de Ingeniería y Tecnología con su función y botón con imagen
         const TECH_SERVICES = [
-            { num: '01', key: 'advisory', pill: 'Asesoría', title: 'Asesoría con Profesionales en Distintas Ingenierías', fn: 'Conecta con ingenieros especializados para revisar planos, resolver dudas técnicas o validar soluciones antes de ejecutar.', btnText: 'Elegir Especialidad', img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80' },
-            { num: '02', key: 'drones', pill: 'Aéreo', title: 'Levantamientos con Drones', fn: 'Captura ortofotos, modelos de terreno y seguimiento aéreo de obra para medir avances, áreas y volúmenes con rapidez.', btnText: 'Opciones con Drones', img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80' },
-            { num: '03', key: 'topography', pill: 'Terreno', title: 'Topografía', fn: 'Determina curvas de nivel, linderos y replanteos en campo para diseñar y construir con exactitud sobre el terreno.', btnText: 'Opciones de Topografía', img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80' },
-            { num: '04', key: 'bim', pill: 'BIM', title: 'Modelado BIM', fn: 'Integra arquitectura, estructura y redes en un modelo digital para detectar interferencias y obtener cantidades reales.', btnText: 'Opciones de BIM', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80' },
-            { num: '05', key: 'threeD', pill: 'Visualización', title: 'Modelado y Visualización 3D', fn: 'Convierte planos en renders y recorridos 3D realistas para presentar y vender proyectos antes de construirlos.', btnText: 'Opciones 3D', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
-            { num: '06', key: 'plans', pill: 'Documentación', title: 'Impresión de Planos', fn: 'Plotteo, copias y armado de juegos de planos en gran formato listos para obra, trámites o entrega a clientes.', btnText: 'Opciones de Planos', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80' },
-            { num: '07', key: 'uniforms', pill: 'Dotación', title: 'Uniformes de Trabajo', fn: 'Suministro de dotación y prendas laborales personalizadas y de alta visibilidad para cuadrillas y personal técnico.', btnText: 'Opciones de Uniformes', img: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80' },
-            { num: '08', key: 'advertising', pill: 'Difusión', title: 'Publicidad', fn: 'Diseño y producción de vallas de obra, material comercial y piezas digitales para posicionar proyectos e inmuebles.', btnText: 'Opciones de Publicidad', img: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80' },
-            { num: '09', key: 'analysis', pill: 'Evaluación', title: 'Análisis', fn: 'Estudios de viabilidad técnica, costos, rentabilidad y diagnóstico de riesgos para respaldar decisiones de inversión.', btnText: 'Opciones de Análisis', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80' },
-            { num: '10', key: 'civilEngineering', pill: 'Ingeniería', title: 'Ingeniería Civil', fn: 'Diseño técnico, planeación, costos y consultoría de obras civiles para proyectos en Colombia y Estados Unidos.', btnText: 'Opciones Ingeniería Civil', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80' },
-            { num: '11', key: 'projectSales', pill: 'Comercial', title: 'Venta y Negociación de Proyectos', fn: 'Estructuración comercial, presentación y cierre de proyectos e inversiones con clientes en EE. UU. y Colombia.', btnText: 'Opciones Venta de Proyectos', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80' }
+            { num: '01', key: 'advisory', pill: 'Asesoría', title: 'Asesoría con Profesionales en Distintas Ingenierías', fn: 'Conecta con ingenieros especializados para revisar planos, resolver dudas técnicas o validar soluciones antes de ejecutar.', btnText: 'Elegir Especialidad', img: 'assets/equipo-trabajo.jpg' },
+            { num: '02', key: 'drones', pill: 'Aéreo', title: 'Levantamientos con Drones', fn: 'Captura ortofotos, modelos de terreno y seguimiento aéreo de obra para medir avances, áreas y volúmenes con rapidez.', btnText: 'Opciones con Drones', img: 'assets/dron-aereo.jpg' },
+            { num: '03', key: 'topography', pill: 'Terreno', title: 'Topografía', fn: 'Determina curvas de nivel, linderos y replanteos en campo para diseñar y construir con exactitud sobre el terreno.', btnText: 'Opciones de Topografía', img: 'assets/ingenieria-tecnica.jpg' },
+            { num: '04', key: 'bim', pill: 'BIM', title: 'Modelado BIM', fn: 'Integra arquitectura, estructura y redes en un modelo digital para detectar interferencias y obtener cantidades reales.', btnText: 'Opciones de BIM', img: 'assets/planos-arquitectura.jpg' },
+            { num: '05', key: 'threeD', pill: 'Visualización', title: 'Modelado y Visualización 3D', fn: 'Convierte planos en renders y recorridos 3D realistas para presentar y vender proyectos antes de construirlos.', btnText: 'Opciones 3D', img: 'assets/casa-moderna.jpg' },
+            { num: '06', key: 'plans', pill: 'Documentación', title: 'Impresión de Planos', fn: 'Plotteo, copias y armado de juegos de planos en gran formato listos para obra, trámites o entrega a clientes.', btnText: 'Opciones de Planos', img: 'assets/interior-sala.jpg' },
+            { num: '07', key: 'uniforms', pill: 'Dotación', title: 'Uniformes de Trabajo', fn: 'Suministro de dotación y prendas laborales personalizadas y de alta visibilidad para cuadrillas y personal técnico.', btnText: 'Opciones de Uniformes', img: 'assets/obra-estructura.jpg' },
+            { num: '08', key: 'advertising', pill: 'Difusión', title: 'Publicidad', fn: 'Diseño y producción de vallas de obra, material comercial y piezas digitales para posicionar proyectos e inmuebles.', btnText: 'Opciones de Publicidad', img: 'assets/reunion-negocios.jpg' },
+            { num: '09', key: 'analysis', pill: 'Evaluación', title: 'Análisis', fn: 'Estudios de viabilidad técnica, costos, rentabilidad y diagnóstico de riesgos para respaldar decisiones de inversión.', btnText: 'Opciones de Análisis', img: 'assets/gerencia-planeacion.jpg' },
+            { num: '10', key: 'civilEngineering', pill: 'Ingeniería', title: 'Ingeniería Civil', fn: 'Diseño técnico, planeación, costos y consultoría de obras civiles para proyectos en Colombia y Estados Unidos.', btnText: 'Opciones Ingeniería Civil', img: 'assets/obra-trabajadores.jpg' },
+            { num: '11', key: 'projectSales', pill: 'Comercial', title: 'Venta y Negociación de Proyectos', fn: 'Estructuración comercial, presentación y cierre de proyectos e inversiones con clientes en EE. UU. y Colombia.', btnText: 'Opciones Venta de Proyectos', img: 'assets/torre-edificio.jpg' }
         ];
 
         const TECH_MODAL_CONFIGS = {
@@ -2046,9 +2530,9 @@
                 title: 'Asesoría con Profesionales en Distintas Ingenierías',
                 desc: 'Elige el área de ingeniería con la que necesitas orientación, revisión de planos, diagnóstico o acompañamiento técnico.',
                 options: [
-                    { badge: 'Estructuras y suelos', title: 'Civil y Estructural', sub: 'Revisión estructural, cimentaciones, vías y soluciones civiles.', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Control y presupuesto', title: 'Gerencia y Costos', sub: 'Auditoría de presupuestos, cronogramas, interventoría y gestión.', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Otras ramas técnicas', title: 'Especialidades y Redes', sub: 'Asesoría hidráulica, sanitaria, eléctrica, mecánica o ambiental.', img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Estructuras y suelos', title: 'Civil y Estructural', sub: 'Revisión estructural, cimentaciones, vías y soluciones civiles.', img: 'assets/planos-arquitectura.jpg' },
+                    { badge: 'Control y presupuesto', title: 'Gerencia y Costos', sub: 'Auditoría de presupuestos, cronogramas, interventoría y gestión.', img: 'assets/gerencia-planeacion.jpg' },
+                    { badge: 'Otras ramas técnicas', title: 'Especialidades y Redes', sub: 'Asesoría hidráulica, sanitaria, eléctrica, mecánica o ambiental.', img: 'assets/equipo-trabajo.jpg' }
                 ]
             },
             drones: {
@@ -2056,9 +2540,9 @@
                 title: '¿Qué Necesitas con Drones?',
                 desc: 'Selecciona el resultado aéreo que requieres para tu terreno, finca, lote o proyecto de construcción.',
                 options: [
-                    { badge: 'Mapa de alta precisión', title: 'Ortofoto y Cartografía', sub: 'Imagen aérea georreferenciada para medir áreas y linderos.', img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Cortes y rellenos', title: 'Terreno y Volúmenes', sub: 'Cálculo de movimiento de tierras, desniveles y volúmenes.', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Control periódico', title: 'Seguimiento de Obra', sub: 'Registro visual y aéreo del avance constructivo o de cubiertas.', img: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Mapa de alta precisión', title: 'Ortofoto y Cartografía', sub: 'Imagen aérea georreferenciada para medir áreas y linderos.', img: 'assets/dron-aereo.jpg' },
+                    { badge: 'Cortes y rellenos', title: 'Terreno y Volúmenes', sub: 'Cálculo de movimiento de tierras, desniveles y volúmenes.', img: 'assets/terreno-campo.jpg' },
+                    { badge: 'Control periódico', title: 'Seguimiento de Obra', sub: 'Registro visual y aéreo del avance constructivo o de cubiertas.', img: 'assets/obra-estructura.jpg' }
                 ]
             },
             topography: {
@@ -2066,9 +2550,9 @@
                 title: 'Selecciona el Servicio de Topografía',
                 desc: 'Elige si requieres levantamiento de terreno, replanteo en obra o control de linderos y niveles.',
                 options: [
-                    { badge: 'Curvas y cotas', title: 'Levantamiento Topográfico', sub: 'Planos topográficos con curvas de nivel, cotas y detalles del lote.', img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Trazado en campo', title: 'Replanteo en Obra', sub: 'Traslado de ejes, niveles y medidas de planos al terreno real.', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Predios y escrituras', title: 'Linderos y Georreferenciación', sub: 'Verificación de áreas, colindancias y coordenadas oficiales.', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Curvas y cotas', title: 'Levantamiento Topográfico', sub: 'Planos topográficos con curvas de nivel, cotas y detalles del lote.', img: 'assets/ingenieria-tecnica.jpg' },
+                    { badge: 'Trazado en campo', title: 'Replanteo en Obra', sub: 'Traslado de ejes, niveles y medidas de planos al terreno real.', img: 'assets/obra-trabajadores.jpg' },
+                    { badge: 'Predios y escrituras', title: 'Linderos y Georreferenciación', sub: 'Verificación de áreas, colindancias y coordenadas oficiales.', img: 'assets/terreno-campo.jpg' }
                 ]
             },
             bim: {
@@ -2076,9 +2560,9 @@
                 title: 'Alcance del Modelado BIM',
                 desc: 'Selecciona la función BIM que necesitas para diseñar, coordinar o cuantificar tu proyecto.',
                 options: [
-                    { badge: 'Modelo paramétrico', title: 'Modelado Multidisciplina', sub: 'Modelos coordinados de arquitectura, estructura y redes.', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Prevenir errores', title: 'Coordinación y Choques', sub: 'Revisión de interferencias antes de construir en obra.', img: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Mediciones y tiempos', title: 'Cantidades y 4D/5D', sub: 'Obtención de cantidades de obra ligadas al modelo y cronograma.', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Modelo paramétrico', title: 'Modelado Multidisciplina', sub: 'Modelos coordinados de arquitectura, estructura y redes.', img: 'assets/planos-arquitectura.jpg' },
+                    { badge: 'Prevenir errores', title: 'Coordinación y Choques', sub: 'Revisión de interferencias antes de construir en obra.', img: 'assets/ingeniero-computador.jpg' },
+                    { badge: 'Mediciones y tiempos', title: 'Cantidades y 4D/5D', sub: 'Obtención de cantidades de obra ligadas al modelo y cronograma.', img: 'assets/gerencia-planeacion.jpg' }
                 ]
             },
             threeD: {
@@ -2086,9 +2570,9 @@
                 title: '¿Qué Tipo de Visualización 3D Buscas?',
                 desc: 'Elige cómo quieres mostrar tu proyecto o diseño antes de construirlo o venderlo.',
                 options: [
-                    { badge: 'Imágenes realistas', title: 'Renders 3D', sub: 'Vistas exteriores, interiores y de conjunto con acabados reales.', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Video y experiencia', title: 'Recorridos 3D', sub: 'Recorridos animados por espacios y fases del proyecto.', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Presentación comercial', title: 'Volumetría y Ventas', sub: 'Apoyo visual para vender proyectos o aprobar propuestas.', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Imágenes realistas', title: 'Renders 3D', sub: 'Vistas exteriores, interiores y de conjunto con acabados reales.', img: 'assets/casa-moderna.jpg' },
+                    { badge: 'Video y experiencia', title: 'Recorridos 3D', sub: 'Recorridos animados por espacios y fases del proyecto.', img: 'assets/casa-lujo.jpg' },
+                    { badge: 'Presentación comercial', title: 'Volumetría y Ventas', sub: 'Apoyo visual para vender proyectos o aprobar propuestas.', img: 'assets/torre-edificio.jpg' }
                 ]
             },
             plans: {
@@ -2096,9 +2580,9 @@
                 title: 'Selecciona el Servicio de Planos',
                 desc: 'Elige el tipo de impresión o entrega física de planos que necesitas.',
                 options: [
-                    { badge: 'Gran formato', title: 'Plotteo de Planos', sub: 'Impresión de planos arquitectónicos, estructurales y de detalle.', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Listos para carpeta', title: 'Copias y Doblado', sub: 'Reproducción de juegos de planos doblados a formato carta/oficio.', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Entrega formal', title: 'Carpetas y Entregas', sub: 'Armado de juegos de planos para revisión, obra o cliente final.', img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Gran formato', title: 'Plotteo de Planos', sub: 'Impresión de planos arquitectónicos, estructurales y de detalle.', img: 'assets/interior-sala.jpg' },
+                    { badge: 'Listos para carpeta', title: 'Copias y Doblado', sub: 'Reproducción de juegos de planos doblados a formato carta/oficio.', img: 'assets/planos-arquitectura.jpg' },
+                    { badge: 'Entrega formal', title: 'Carpetas y Entregas', sub: 'Armado de juegos de planos para revisión, obra o cliente final.', img: 'assets/legal-documentos.jpg' }
                 ]
             },
             uniforms: {
@@ -2106,9 +2590,9 @@
                 title: 'Selecciona la Dotación o Uniforme',
                 desc: 'Elige el tipo de uniforme o prenda laboral para tu equipo en obra, oficina o visitas técnicas.',
                 options: [
-                    { badge: 'Uso diario en campo', title: 'Uniformes de Obra', sub: 'Camisas, pantalones y prendas resistentes para trabajo en campo.', img: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Seguridad visual', title: 'Alta Visibilidad', sub: 'Chalecos y prendas reflectivas para identificación en proyecto.', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Identidad de equipo', title: 'Dotación con Marca', sub: 'Uniformes personalizados con logo o nombre de empresa/proyecto.', img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Uso diario en campo', title: 'Uniformes de Obra', sub: 'Camisas, pantalones y prendas resistentes para trabajo en campo.', img: 'assets/obra-estructura.jpg' },
+                    { badge: 'Seguridad visual', title: 'Alta Visibilidad', sub: 'Chalecos y prendas reflectivas para identificación en proyecto.', img: 'assets/obra-trabajadores.jpg' },
+                    { badge: 'Identidad de equipo', title: 'Dotación con Marca', sub: 'Uniformes personalizados con logo o nombre de empresa/proyecto.', img: 'assets/equipo-trabajo.jpg' }
                 ]
             },
             advertising: {
@@ -2116,9 +2600,9 @@
                 title: '¿Qué Necesitas en Publicidad?',
                 desc: 'Elige el formato publicitario para dar a conocer tu proyecto, inmueble, empresa o servicio.',
                 options: [
-                    { badge: 'Presencia en sitio', title: 'Vallas y Pendones', sub: 'Avisos informativos, vallas de obra y piezas para punto o lote.', img: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Presentación a clientes', title: 'Material Comercial', sub: 'Fichas de proyectos, presentaciones y catálogos para clientes.', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Difusión y captación', title: 'Publicidad Digital', sub: 'Piezas gráficas y campañas para atraer clientes o compradores.', img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Presencia en sitio', title: 'Vallas y Pendones', sub: 'Avisos informativos, vallas de obra y piezas para punto o lote.', img: 'assets/reunion-negocios.jpg' },
+                    { badge: 'Presentación a clientes', title: 'Material Comercial', sub: 'Fichas de proyectos, presentaciones y catálogos para clientes.', img: 'assets/torre-edificio.jpg' },
+                    { badge: 'Difusión y captación', title: 'Publicidad Digital', sub: 'Piezas gráficas y campañas para atraer clientes o compradores.', img: 'assets/equipo-trabajo.jpg' }
                 ]
             },
             analysis: {
@@ -2126,9 +2610,9 @@
                 title: 'Selecciona el Tipo de Análisis',
                 desc: 'Elige qué evaluación necesitas para tomar decisiones claras sobre un proyecto, terreno o inversión.',
                 options: [
-                    { badge: '¿Es viable ejecutarlo?', title: 'Viabilidad Técnica', sub: 'Revisión de condiciones físicas, normativas y alcances del proyecto.', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Inversión y retorno', title: 'Costos y Rentabilidad', sub: 'Análisis de inversión, precios unitarios, márgenes y retorno.', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Control y prevención', title: 'Riesgos y Diagnóstico', sub: 'Evaluación de cuellos de botella, desviaciones o estado actual.', img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80' }
+                    { badge: '¿Es viable ejecutarlo?', title: 'Viabilidad Técnica', sub: 'Revisión de condiciones físicas, normativas y alcances del proyecto.', img: 'assets/gerencia-planeacion.jpg' },
+                    { badge: 'Inversión y retorno', title: 'Costos y Rentabilidad', sub: 'Análisis de inversión, precios unitarios, márgenes y retorno.', img: 'assets/torre-edificio.jpg' },
+                    { badge: 'Control y prevención', title: 'Riesgos y Diagnóstico', sub: 'Evaluación de cuellos de botella, desviaciones o estado actual.', img: 'assets/ingenieria-tecnica.jpg' }
                 ]
             },
             civilEngineering: {
@@ -2136,9 +2620,9 @@
                 title: 'Ingeniería Civil — Selecciona Modalidad',
                 desc: 'Elige el servicio de Ingeniería Civil que deseas cotizar o negociar para proyectos en Colombia o Estados Unidos.',
                 options: [
-                    { badge: 'Ingeniería Civil', title: 'Diseño y Obras Civiles', sub: 'Soluciones técnicas de ingeniería civil, viabilidad y soporte de obra.', img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Ingeniería Civil', title: 'Planeación y Costos', sub: 'Presupuestos, programación, control de avance y gestión de recursos.', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Conexión EE. UU. / Col', title: 'Consultoría Técnica', sub: 'Asesoría técnica, revisión de proyectos y negociación con clientes en EE. UU.', img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Ingeniería Civil', title: 'Diseño y Obras Civiles', sub: 'Soluciones técnicas de ingeniería civil, viabilidad y soporte de obra.', img: 'assets/planos-arquitectura.jpg' },
+                    { badge: 'Ingeniería Civil', title: 'Planeación y Costos', sub: 'Presupuestos, programación, control de avance y gestión de recursos.', img: 'assets/gerencia-planeacion.jpg' },
+                    { badge: 'Conexión EE. UU. / Col', title: 'Consultoría Técnica', sub: 'Asesoría técnica, revisión de proyectos y negociación con clientes en EE. UU.', img: 'assets/equipo-trabajo.jpg' }
                 ]
             },
             projectSales: {
@@ -2146,9 +2630,9 @@
                 title: 'Venta y Negociación de Proyectos',
                 desc: 'Selecciona la modalidad de Venta de Proyectos para presentar, negociar y cerrar proyectos con clientes en Estados Unidos y Colombia.',
                 options: [
-                    { badge: 'Venta de Proyectos', title: 'Proyectos Inmobiliarios / Obra', sub: 'Comercialización y negociación de proyectos residenciales, comerciales o civiles.', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Clientes EE. UU.', title: 'Servicios y Proyectos EE. UU.', sub: 'Oferta, negociación y venta de proyectos y servicios técnicos a clientes en EE. UU.', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80' },
-                    { badge: 'Negociación', title: 'Estructuración e Inversión', sub: 'Propuestas a la medida, cierre comercial y alianzas de proyectos.', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80' }
+                    { badge: 'Venta de Proyectos', title: 'Proyectos Inmobiliarios / Obra', sub: 'Comercialización y negociación de proyectos residenciales, comerciales o civiles.', img: 'assets/casa-moderna.jpg' },
+                    { badge: 'Clientes EE. UU.', title: 'Servicios y Proyectos EE. UU.', sub: 'Oferta, negociación y venta de proyectos y servicios técnicos a clientes en EE. UU.', img: 'assets/torre-edificio.jpg' },
+                    { badge: 'Negociación', title: 'Estructuración e Inversión', sub: 'Propuestas a la medida, cierre comercial y alianzas de proyectos.', img: 'assets/obra-trabajadores.jpg' }
                 ]
             }
         };
@@ -2221,10 +2705,11 @@
 
             filtered.forEach(prop => {
                 const card = document.createElement('div');
-                card.className = 'property-card';
+                card.className = 'property-card' + (prop.featured ? ' featured' : '');
                 card.innerHTML = `
-                    <div class="property-img" style="background-image: url('${prop.img}')">
+                    <div class="property-img${prop.img ? '' : ' noimg'}" style="${prop.img ? `background-image: url('${prop.img}')` : ''}">
                         <div class="property-tag">${prop.tag}</div>
+                        ${prop.featured ? '' : '<div class="property-ref">Referencia de portafolio</div>'}
                     </div>
                     <div class="property-info">
                         <span>${prop.location}</span>
@@ -2342,7 +2827,7 @@
 
         function handleQuoteModalSubmit(e) {
             e.preventDefault();
-            const links = buildContactLinks({
+            const data = {
                 region: document.getElementById('qRegion').value,
                 service: document.getElementById('qSelectedOption').value,
                 type: document.getElementById('qType').value,
@@ -2351,7 +2836,9 @@
                 email: document.getElementById('qEmail').value,
                 schedule: document.getElementById('qSchedule').value,
                 desc: document.getElementById('qDesc').value
-            });
+            };
+            const links = buildContactLinks(data);
+            sendNexusAlert(data, 'Cotización (modal)', 'quoteSuccess');
             document.getElementById('quoteMailLink').href = links.mailtoUrl;
             document.getElementById('quoteGmailLink').href = links.gmailUrl;
             document.getElementById('quoteWaLink').href = links.waUrl;
@@ -2360,7 +2847,7 @@
 
         function handleClientSubmit(e) {
             e.preventDefault();
-            const links = buildContactLinks({
+            const data = {
                 region: document.getElementById('cRegion').value,
                 service: document.getElementById('cService').value,
                 type: document.getElementById('cType').value,
@@ -2369,7 +2856,9 @@
                 email: document.getElementById('cEmail').value,
                 schedule: document.getElementById('cSchedule').value,
                 desc: document.getElementById('cDesc').value
-            });
+            };
+            const links = buildContactLinks(data);
+            sendNexusAlert(data, 'Formulario de clientes', 'clientSuccess');
             document.getElementById('clientMailLink').href = links.mailtoUrl;
             document.getElementById('clientGmailLink').href = links.gmailUrl;
             document.getElementById('clientWaLink').href = links.waUrl;
@@ -2378,7 +2867,7 @@
 
         function handlePartnerSubmit(e) {
             e.preventDefault();
-            const links = buildContactLinks({
+            const data = {
                 region: document.getElementById('pRegion').value,
                 service: document.getElementById('pService').value,
                 type: document.getElementById('pType').value,
@@ -2387,7 +2876,9 @@
                 email: document.getElementById('pEmail').value,
                 schedule: document.getElementById('pSchedule').value,
                 desc: document.getElementById('pDesc').value
-            });
+            };
+            const links = buildContactLinks(data);
+            sendNexusAlert(data, 'Formulario de aliados y propietarios', 'partnerSuccess');
             document.getElementById('partnerMailLink').href = links.mailtoUrl;
             document.getElementById('partnerGmailLink').href = links.gmailUrl;
             document.getElementById('partnerWaLink').href = links.waUrl;
@@ -2401,7 +2892,180 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderProperties('all');
             renderTechButtonsGrid();
+            nexusEnhance();
+            nexusV4();
         });
+
+        // ===== NUEVO v4: recorrido de portada, parallax, inclinación 3D y contadores =====
+        function nexusV4() {
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // 1. Recorrido fotográfico de la portada (fundido cruzado + Ken Burns)
+            const box = document.getElementById('nxSlides');
+            const hero = box ? box.closest('.hero') : null;
+            if (box && hero) {
+                const slides = Array.from(box.querySelectorAll('.nx-slide'));
+                const ui = document.createElement('div');
+                ui.className = 'nx-hero-ui';
+                const cap = document.createElement('span');
+                cap.className = 'nx-cap';
+                cap.setAttribute('aria-live', 'polite');
+                const dots = document.createElement('div');
+                dots.className = 'nx-dots';
+                let cur = 0, timer = null;
+                const show = (i) => {
+                    const prev = slides[cur];
+                    if (i !== cur) {
+                        prev.classList.remove('is-on'); prev.classList.add('is-out');
+                        setTimeout(() => prev.classList.remove('is-out'), 2000);
+                    }
+                    cur = (i + slides.length) % slides.length;
+                    const s = slides[cur];
+                    s.classList.remove('is-out');
+                    void s.offsetWidth;
+                    s.classList.add('is-on');
+                    cap.innerHTML = 'Recorrido &bull; <b></b>';
+                    cap.querySelector('b').textContent = s.dataset.cap || '';
+                    Array.from(dots.children).forEach((d, k) => { d.classList.remove('is-on'); if (k === cur) { void d.offsetWidth; d.classList.add('is-on'); } d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+                };
+                slides.forEach((s, k) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', 'Ver foto ' + (k + 1) + ': ' + (s.dataset.cap || ''));
+                    b.addEventListener('click', () => { show(k); restart(); });
+                    dots.appendChild(b);
+                });
+                const stop = () => { if (timer) clearInterval(timer); timer = null; };
+                const restart = () => { stop(); if (!reduce) timer = setInterval(() => show(cur + 1), 6500); };
+                ui.appendChild(cap); ui.appendChild(dots);
+                hero.appendChild(ui);
+                hero.classList.add('nx-hero');
+                show(0);
+                restart();
+                hero.addEventListener('mouseenter', () => { stop(); hero.classList.add('is-paused'); });
+                hero.addEventListener('mouseleave', () => { hero.classList.remove('is-paused'); restart(); });
+                document.addEventListener('visibilitychange', () => { document.hidden ? stop() : restart(); });
+            }
+
+            // 2. Contadores con cifras reales de la página (el HTML ya trae el valor final)
+            const nums = document.querySelectorAll('[data-nx-count]');
+            if (!reduce && 'IntersectionObserver' in window) {
+                const cObs = new IntersectionObserver(entries => {
+                    entries.forEach(en => {
+                        if (!en.isIntersecting) return;
+                        const el = en.target, end = parseInt(el.dataset.nxCount, 10), t0 = performance.now(), dur = 1400;
+                        const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+                        el.textContent = '0';
+                        requestAnimationFrame(step);
+                        cObs.unobserve(el);
+                    });
+                }, { threshold: 0.5 });
+                nums.forEach(n => cObs.observe(n));
+            }
+
+            if (reduce) return;
+
+            // 3. Parallax suave de los fondos fotográficos
+            const layers = Array.from(document.querySelectorAll('.nx-pbg'));
+            let ticking = false;
+            const para = () => {
+                ticking = false;
+                const vh = window.innerHeight;
+                layers.forEach(l => {
+                    const r = l.parentElement.getBoundingClientRect();
+                    if (r.bottom < -100 || r.top > vh + 100) return;
+                    const off = (r.top + r.height / 2 - vh / 2) * -0.1;
+                    l.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+                });
+            };
+            const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(para); } };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            para();
+
+            // 4. Inclinación 3D de las tarjetas de divisiones al mover el mouse
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                document.querySelectorAll('.division-card').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        if (!card.classList.contains('is-in')) return;
+                        const r = card.getBoundingClientRect();
+                        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+                        card.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+                        card.style.setProperty('--rx', (y * -8).toFixed(2) + 'deg');
+                        card.classList.add('nx-tilting');
+                    });
+                    card.addEventListener('mouseleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); setTimeout(() => card.classList.remove('nx-tilting'), 160); });
+                });
+            }
+        }
+
+        // ===== NUEVO v3: alertas automáticas, movimiento e imágenes de respaldo =====
+        // Pega aquí la URL de tu Google Apps Script (ver GUIA_ALERTAS.md). Vacía = solo correo/WhatsApp como antes.
+        const NEXUS_ALERT_URL = '';
+
+        function sendNexusAlert(data, origen, successId) {
+            if (!NEXUS_ALERT_URL) return;
+            const payload = Object.assign({ origen: origen, pagina: location.href, fecha: new Date().toLocaleString('es-CO') }, data);
+            try {
+                fetch(NEXUS_ALERT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+                    .then(() => {
+                        const box = document.getElementById(successId);
+                        if (!box || box.querySelector('.nx-alert-ok')) return;
+                        const ok = document.createElement('p');
+                        ok.className = 'nx-alert-ok';
+                        ok.textContent = 'Tu solicitud ya fue registrada y la dirección de NEXUS recibió una alerta.';
+                        box.appendChild(ok);
+                    })
+                    .catch(() => {});
+            } catch (err) {}
+        }
+
+        function nexusCheckImages(root) {
+            const els = (root || document).querySelectorAll('[style*="background-image"]');
+            els.forEach(el => {
+                if (el.dataset.nxChecked) return;
+                el.dataset.nxChecked = '1';
+                const m = /url\(['"]?([^'")]+)['"]?\)/.exec(el.getAttribute('style') || '');
+                if (!m) { el.classList.add('noimg'); return; }
+                const probe = new Image();
+                probe.onerror = () => el.classList.add('noimg');
+                probe.src = m[1];
+            });
+        }
+
+        function nexusEnhance() {
+            nexusCheckImages(document);
+            const imgWatch = new MutationObserver(() => nexusCheckImages(document));
+            imgWatch.observe(document.body, { childList: true, subtree: true });
+
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const route = document.getElementById('nxRoute');
+            if (reduce || !('IntersectionObserver' in window)) { if (route) route.classList.add('is-run'); return; }
+
+            document.documentElement.classList.add('nx-rv-on');
+            const targets = document.querySelectorAll('.nx-rv, .editorial-card, .corridor-card, .division-card, .section-header');
+            const revealObs = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    const el = en.target;
+                    const sibs = Array.from(el.parentElement ? el.parentElement.children : []);
+                    el.style.transitionDelay = (Math.max(0, sibs.indexOf(el)) % 7) * 90 + 'ms';
+                    el.classList.add('is-in');
+                    revealObs.unobserve(el);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            targets.forEach(t => revealObs.observe(t));
+            // Seguridad: nada queda oculto si el navegador no dispara el observador
+            setTimeout(() => { if (!document.querySelector('.is-in')) targets.forEach(t => t.classList.add('is-in')); }, 4000);
+
+            if (route) {
+                const routeObs = new IntersectionObserver(en => {
+                    if (en[0].isIntersecting) { route.classList.add('is-run'); routeObs.disconnect(); }
+                }, { threshold: 0.3 });
+                routeObs.observe(route);
+            }
+        }
+
     </script>
 </body>
 </html>
