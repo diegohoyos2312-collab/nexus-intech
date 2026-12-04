@@ -1587,6 +1587,38 @@
             .nx-dots button.is-on::after { transition: none; }
         }
 
+        /* ===== Galería real de La Azotea (2026-12-04) ===== */
+        .nx-gallery { display: flex; flex-direction: column; gap: .6rem; background: transparent; min-height: 0; overflow: visible; }
+        .nx-g-stage { position: relative; aspect-ratio: 4 / 5; max-height: 640px; border-radius: 12px; overflow: hidden; background: #1E1E1C; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+        .nx-g-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s ease; }
+        .nx-g-slide.on { opacity: 1; z-index: 1; }
+        .nx-g-slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); }
+        .nx-g-slide.on img { animation: nxKb 7s ease-out forwards; }
+        @keyframes nxKb { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+        .nx-g-slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 1rem .9rem; color: #fff; font-size: .9rem; font-weight: 600; background: linear-gradient(transparent, rgba(20,20,19,.82)); }
+        .nx-g-nav { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.8rem; line-height: 1; color: #1E1E1C; background: rgba(246,244,239,.88); }
+        .nx-g-nav:hover { background: #E0AA84; }
+        .nx-g-prev { left: .7rem; } .nx-g-next { right: .7rem; }
+        .nx-gallery .nx-badge { z-index: 3; }
+        .nx-g-count { position: absolute; top: 1rem; right: 1rem; z-index: 3; font-size: .75rem; font-weight: 700; color: #fff; background: rgba(30,30,28,.7); padding: .25rem .6rem; border-radius: 999px; }
+        .nx-g-thumbs { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: .35rem; }
+        .nx-g-th { padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; aspect-ratio: 1; opacity: .65; transition: opacity .2s, border-color .2s; }
+        .nx-g-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .nx-g-th.on, .nx-g-th:hover { opacity: 1; border-color: #E0AA84; }
+        .nx-ficha { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin-top: 1.6rem; }
+        .nx-f { background: rgba(246,244,239,.97); color: var(--charcoal); border-radius: 12px; padding: 1.3rem 1.3rem 1.1rem; border-top: 4px solid #E0AA84; }
+        .nx-f:nth-child(2) { border-top-color: #2F7FA0; } .nx-f:nth-child(3) { border-top-color: #3F8A4A; } .nx-f:nth-child(4) { border-top-color: #C97A2B; }
+        .nx-f h4 { margin: 0 0 .6rem; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--charcoal); }
+        .nx-f ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; color: #3a3732; }
+        .nx-f li { margin: .3rem 0; }
+        .nx-f-note { font-size: .78rem; color: #6b675f; margin: .7rem 0 0; }
+        .nx-f-legal { margin: 1rem 0 0; font-size: .8rem; color: rgba(246,244,239,.85); text-align: center; }
+        .property-ref.property-real { background: #2FA35C; color: #fff; }
+        .nx-ver-ficha { display: block; text-align: center; text-decoration: none; margin-bottom: .5rem; background: linear-gradient(110deg,#A37456,#E0AA84); color: #1E1E1C !important; }
+        @media (max-width: 1100px) { .nx-ficha { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 600px) { .nx-ficha { grid-template-columns: minmax(0,1fr); } .nx-g-thumbs { grid-template-columns: repeat(5, minmax(0,1fr)); } .nx-g-stage { aspect-ratio: 3 / 4; } }
+        @media (prefers-reduced-motion: reduce) { .nx-g-slide, .nx-g-slide.on img { transition: none; animation: none; } }
+
     </style>
 </head>
 <body>
@@ -1876,47 +1908,28 @@
                 <p>Inmuebles verificados, con ficha completa y acompañamiento de principio a fin. Visitas con cita previa.</p>
             </div>
             <div class="nx-prop">
-                <div class="nx-prop-media nx-rv">
-                    <svg viewBox="0 0 640 420" role="img" aria-label="Ilustración de la residencia con azotea">
-                        <defs>
-                            <linearGradient id="nxSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a28"/><stop offset="1" stop-color="#1E1E1C"/></linearGradient>
-                            <linearGradient id="nxCu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0AA84"/><stop offset="1" stop-color="#A37456"/></linearGradient>
-                        </defs>
-                        <rect width="640" height="420" fill="url(#nxSky)"/>
-                        <g stroke="#E0AA84" stroke-opacity=".12">
-                            <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M0 360H640"/>
-                            <path d="M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/>
-                        </g>
-                        <rect x="0" y="352" width="640" height="68" fill="#151514"/>
-                        <rect x="150" y="150" width="340" height="202" fill="#F6F4EF"/>
-                        <rect x="150" y="150" width="340" height="202" fill="url(#nxCu)" opacity=".08"/>
-                        <rect x="136" y="134" width="368" height="18" fill="url(#nxCu)"/>
-                        <rect x="200" y="96" width="240" height="38" fill="none" stroke="url(#nxCu)" stroke-width="3"/>
-                        <path d="M210 104h220" stroke="#E0AA84" stroke-width="2" stroke-dasharray="6 8"/>
-                        <rect x="180" y="190" width="90" height="70" fill="#2b2a28"/>
-                        <rect x="370" y="190" width="90" height="70" fill="#2b2a28"/>
-                        <path d="M225 190v70M180 225h90M415 190v70M370 225h90" stroke="#E0AA84" stroke-width="2"/>
-                        <rect x="288" y="250" width="64" height="102" fill="#9C6C4E"/>
-                        <circle cx="340" cy="304" r="3" fill="#F6F4EF"/>
-                        <rect x="110" y="340" width="420" height="12" fill="#3a3834"/>
-                        <g fill="#4d6b4a"><circle cx="118" cy="322" r="22"/><circle cx="526" cy="318" r="26"/><circle cx="100" cy="334" r="16"/></g>
-                    </svg>
-                    <span class="nx-badge">Disponible</span>
-                    <span class="nx-note-photo">Fotos reales en preparación</span>
+                <div class="nx-prop-media nx-gallery nx-rv" id="nxGaleria" aria-roledescription="carrusel" aria-label="Fotos reales de la casa en La Azotea">
+                    <div class="nx-g-stage"><figure class="nx-g-slide on"><img src="assets/la-azotea/04-cocina-integral.jpg" alt="Cocina integral nueva" loading="eager" width="826" height="1100"><figcaption>Cocina integral nueva</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/06-sala-comedor.jpg" alt="Sala comedor con salida al patio" loading="lazy" width="826" height="1100"><figcaption>Sala comedor con salida al patio</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/03-corredor-cubierto.jpg" alt="Corredor cubierto con iluminación LED" loading="lazy" width="826" height="1100"><figcaption>Corredor cubierto con iluminación LED</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/02-patio-frontal.jpg" alt="Patio frontal amplio" loading="lazy" width="826" height="1100"><figcaption>Patio frontal amplio</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/01-fachada.jpg" alt="Fachada con portón vehicular y puerta peatonal" loading="lazy" width="826" height="1100"><figcaption>Fachada con portón vehicular y puerta peatonal</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/05-cocina-barra.jpg" alt="Cocina con barra y salpicadero tipo mármol" loading="lazy" width="826" height="1100"><figcaption>Cocina con barra y salpicadero tipo mármol</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/07-pasillo-jardin-vertical.jpg" alt="Pasillo con jardín vertical" loading="lazy" width="826" height="1100"><figcaption>Pasillo con jardín vertical</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/08-habitacion.jpg" alt="Habitación" loading="lazy" width="826" height="1100"><figcaption>Habitación</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/09-bano.jpg" alt="Baño enchapado" loading="lazy" width="826" height="1100"><figcaption>Baño enchapado</figcaption></figure><figure class="nx-g-slide"><img src="assets/la-azotea/10-entorno-calle.jpg" alt="Calle pavimentada y zona verde en el entorno" loading="lazy" width="826" height="1100"><figcaption>Calle pavimentada y zona verde en el entorno</figcaption></figure>
+                        <button type="button" class="nx-g-nav nx-g-prev" aria-label="Foto anterior">&#8249;</button>
+                        <button type="button" class="nx-g-nav nx-g-next" aria-label="Foto siguiente">&#8250;</button>
+                        <span class="nx-badge">Disponible</span>
+                        <span class="nx-g-count">1 / 10</span>
+                    </div>
+                    <div class="nx-g-thumbs"><button type="button" class="nx-g-th on" aria-label="Ver foto 1: Cocina integral nueva"><img src="assets/la-azotea/04-cocina-integral.jpg" alt="" loading="eager"></button><button type="button" class="nx-g-th" aria-label="Ver foto 2: Sala comedor con salida al patio"><img src="assets/la-azotea/06-sala-comedor.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 3: Corredor cubierto con iluminación LED"><img src="assets/la-azotea/03-corredor-cubierto.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 4: Patio frontal amplio"><img src="assets/la-azotea/02-patio-frontal.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 5: Fachada con portón vehicular y puerta peatonal"><img src="assets/la-azotea/01-fachada.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 6: Cocina con barra y salpicadero tipo mármol"><img src="assets/la-azotea/05-cocina-barra.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 7: Pasillo con jardín vertical"><img src="assets/la-azotea/07-pasillo-jardin-vertical.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 8: Habitación"><img src="assets/la-azotea/08-habitacion.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 9: Baño enchapado"><img src="assets/la-azotea/09-bano.jpg" alt="" loading="lazy"></button><button type="button" class="nx-g-th" aria-label="Ver foto 10: Calle pavimentada y zona verde en el entorno"><img src="assets/la-azotea/10-entorno-calle.jpg" alt="" loading="lazy"></button></div>
                 </div>
                 <div class="nx-prop-info nx-rv">
-                    <span class="nx-kicker">Villavicencio, Meta &bull; Casa</span>
-                    <h3>Residencia Contemporánea con Azotea</h3>
+                    <span class="nx-kicker">Barrio La Azotea &bull; Villavicencio, Meta &bull; Casa</span>
+                    <h3>Casa remodelada en La Azotea</h3>
                     <ul class="nx-specs">
                         <li><b>2</b> habitaciones</li>
-                        <li><b>Patio</b> frontal</li>
+                        <li><b>Patio</b> frontal amplio</li>
                         <li><b>Cocina</b> integral nueva</li>
-                        <li><b>Azotea</b> habitable</li>
+                        <li><b>Portón</b> vehicular</li>
                     </ul>
-                    <p>Recién remodelada, en entorno residencial tranquilo, con conectividad rápida a vías principales, comercio, colegios y servicios esenciales.</p>
+                    <p>Casa de un piso recién remodelada, lista para habitar: cocina integral con barra, corredor cubierto, zona de ropas, baño enchapado y un patio frontal amplio con portón para vehículo y jardinera.</p>
                     <p class="nx-price">$165.000.000 <small>COP &bull; valor de referencia</small></p>
                     <div class="nx-actions">
-                        <button type="button" class="nx-btn nx-fill" onclick="openQuoteModal('Inmobiliaria — Residencia Contemporánea con Azotea', 'NEXUS Inmobiliaria')">Agendar visita</button>
+                        <button type="button" class="nx-btn nx-fill" onclick="openQuoteModal('Inmobiliaria — Casa remodelada en La Azotea', 'NEXUS Inmobiliaria')">Agendar visita</button>
                         <button type="button" class="nx-btn nx-ghost" onclick="openDivisionPanel('panel-inmobiliaria')">Ver catálogo completo</button>
                     </div>
                     <div class="nx-owner">
@@ -1926,6 +1939,39 @@
                     </div>
                 </div>
             </div>
+            <div class="nx-ficha">
+                <article class="nx-f nx-rv"><h4>Características</h4><ul>
+                    <li>Casa de un piso recién remodelada.</li>
+                    <li>2 habitaciones y 1 baño enchapado.</li>
+                    <li>Cocina integral nueva: estufa de 4 puestos, campana extractora, barra y salpicadero tipo mármol.</li>
+                    <li>Sala comedor con salida al corredor cubierto.</li>
+                    <li>Cielo raso en PVC, iluminación LED y lámparas colgantes.</li>
+                    <li>Zona de ropas con lavadero y pasillo con jardín vertical.</li>
+                    <li>Patio frontal amplio con jardinera; portón vehicular y puerta peatonal.</li>
+                    <li>Ventanas con rejas de seguridad.</li>
+                </ul></article>
+                <article class="nx-f nx-rv"><h4>El sector</h4><ul>
+                    <li>Barrio residencial La Azotea, contiguo al sector del Barzal Alto, en Villavicencio.</li>
+                    <li>Atendido por el cuadrante de Policía &ldquo;La Azotea &ndash; Barzal Alto&rdquo; (CAI Barzal).</li>
+                    <li>Comunidad organizada con Junta de Acción Comunal.</li>
+                    <li>Calle pavimentada y zona verde arborizada en el entorno inmediato.</li>
+                    <li>Distancias a colegios, comercio y transporte: te las confirmamos en la visita.</li>
+                </ul></article>
+                <article class="nx-f nx-rv"><h4>Beneficios</h4><ul>
+                    <li>Lista para habitar o arrendar: sin obras pendientes de remodelación.</li>
+                    <li>Espacio en el patio para parqueo y jardín.</li>
+                    <li>Revisión técnica antes de comprar con un ingeniero aliado de NEXUS.</li>
+                    <li>Acompañamiento en estudio de títulos, promesa y escrituración con profesionales aliados.</li>
+                    <li>Un solo contacto para la compra y para cualquier mejora futura.</li>
+                </ul></article>
+                <article class="nx-f nx-rv"><h4>Proyectos posibles con NEXUS</h4><ul>
+                    <li>Segundo piso o ampliación.</li>
+                    <li>Cubierta para el patio o parqueadero cubierto.</li>
+                    <li>Apartaestudio o local independiente para renta.</li>
+                    <li>Mejoras de acabados y del baño.</li>
+                </ul><p class="nx-f-note">Sujetos a estudio estructural, norma urbana y licencia de construcción. Te los cotizamos con nuestra red de aliados.</p></article>
+            </div>
+            <p class="nx-f-legal">Fotos reales del inmueble. Valor de referencia sujeto a negociación y verificación documental.</p>
         </div>
     </section>
 
@@ -2497,7 +2543,7 @@
 
         // Catálogo inmobiliario (sin precios públicos)
         const properties = [
-            { id: 0, type: 'casa', featured: true, title: 'Residencia Contemporánea con Azotea', location: 'Villavicencio, Meta — Colombia', desc: '2 habitaciones, patio frontal, cocina integral nueva, recién remodelada y zona de azotea. Valor de referencia: $165.000.000 COP.', img: '', tag: 'Disponible' },
+            { id: 0, type: 'casa', featured: true, title: 'Casa remodelada en La Azotea', location: 'Barrio La Azotea, Villavicencio — Colombia', desc: '2 habitaciones, patio frontal amplio con portón vehicular, cocina integral nueva y recién remodelada. Fotos reales. Valor de referencia: $165.000.000 COP.', img: 'assets/la-azotea/04-cocina-integral.jpg', tag: 'Disponible' },
             { id: 1, type: 'casa', title: 'Residencia Barzal Alto', location: 'Villavicencio, Meta — Colombia', desc: 'Vivienda de diseño contemporáneo con distribución funcional y zonas sociales.', img: 'assets/casa-lujo.jpg', tag: 'Venta' },
             { id: 2, type: 'casa', title: 'Vivienda La Primavera', location: 'Vía Catama, Villavicencio — Colombia', desc: 'Espacios amplios, iluminación natural y entorno residencial consolidado.', img: 'assets/casa-moderna.jpg', tag: 'Venta' },
             { id: 3, type: 'apartamento', title: 'Apartamento Panorama', location: 'Centro, Villavicencio — Colombia', desc: 'Ubicación urbana estratégica con buena ventilación y acceso rápido a servicios.', img: 'assets/edificio-apartamentos.jpg', tag: 'Venta' },
@@ -2710,12 +2756,13 @@
                 card.innerHTML = `
                     <div class="property-img${prop.img ? '' : ' noimg'}" style="${prop.img ? `background-image: url('${prop.img}')` : ''}">
                         <div class="property-tag">${prop.tag}</div>
-                        ${prop.featured ? '' : '<div class="property-ref">Referencia de portafolio</div>'}
+                        ${prop.featured ? '<div class="property-ref property-real">Fotos reales</div>' : '<div class="property-ref">Referencia de portafolio</div>'}
                     </div>
                     <div class="property-info">
                         <span>${prop.location}</span>
                         <h4>${prop.title}</h4>
                         <p>${prop.desc}</p>
+                        ${prop.featured ? '<a href="#propiedades" class="btn-inquire-prop nx-ver-ficha">Ver fotos y ficha completa</a>' : ''}
                         <button type="button" class="btn-inquire-prop" onclick="openQuoteModal('Inmobiliaria — ${escapeJsAttr(prop.title)}', 'NEXUS Inmobiliaria')">
                             Consultar Inmueble
                         </button>
@@ -2999,6 +3046,26 @@
                 });
             }
         }
+
+        // Galería real de La Azotea: fundido + Ken Burns, flechas, miniaturas, deslizar en celular.
+        (function nexusGaleria() {
+            const init = () => {
+                const g = document.getElementById('nxGaleria'); if (!g) return;
+                const slides = [...g.querySelectorAll('.nx-g-slide')], ths = [...g.querySelectorAll('.nx-g-th')], cnt = g.querySelector('.nx-g-count');
+                let i = 0, timer = null; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const show = n => { i = (n + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('on', k === i)); ths.forEach((t, k) => t.classList.toggle('on', k === i)); if (cnt) cnt.textContent = (i + 1) + ' / ' + slides.length; };
+                const play = () => { if (reduce) return; clearInterval(timer); timer = setInterval(() => show(i + 1), 5000); };
+                g.querySelector('.nx-g-prev').addEventListener('click', () => { show(i - 1); play(); });
+                g.querySelector('.nx-g-next').addEventListener('click', () => { show(i + 1); play(); });
+                ths.forEach((t, k) => t.addEventListener('click', () => { show(k); play(); }));
+                g.addEventListener('mouseenter', () => clearInterval(timer)); g.addEventListener('mouseleave', play);
+                let x0 = null; const st = g.querySelector('.nx-g-stage');
+                st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+                st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+                play();
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+        })();
 
         // ===== NUEVO v3: alertas automáticas, movimiento e imágenes de respaldo =====
         // Pega aquí la URL de tu Google Apps Script (ver GUIA_ALERTAS.md). Vacía = solo correo/WhatsApp como antes.
