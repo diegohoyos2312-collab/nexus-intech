@@ -7,6 +7,7 @@
     <meta name="description" content="NEXUS Intech: inmobiliaria, construcción e ingeniería en un solo lugar. Villavicencio, toda Colombia y conexión con Estados Unidos.">
     <meta name="theme-color" content="#1E1E1C">
     <meta name="google-site-verification" content="_4RE8K2wn4CsG66A50FXSer_ATxi56q-R5O4oK-OaOM" />
+    <script data-goatcounter="https://nexusintech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -3065,6 +3066,25 @@
                 play();
             };
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+        })();
+
+        // ===== Analítica (GoatCounter, sin cookies): clics en WhatsApp, correo y teléfono, y formularios enviados =====
+        (function nexusAnalitica() {
+            function evento(nombre, titulo) {
+                try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: nombre, title: titulo || nombre, event: true }); } catch (e) {}
+            }
+            window.nexusEvento = evento;
+            document.addEventListener('click', function (e) {
+                const a = e.target.closest && e.target.closest('a[href]');
+                if (!a) return;
+                const h = a.getAttribute('href') || '';
+                if (/wa\.me|whatsapp/i.test(h)) evento('clic-whatsapp', 'Clic en WhatsApp: ' + (a.textContent || '').trim().slice(0, 40));
+                else if (/^mailto:/i.test(h)) evento('clic-correo', 'Clic en correo');
+                else if (/^tel:/i.test(h)) evento('clic-telefono', 'Clic en teléfono');
+            }, true);
+            document.addEventListener('submit', function (e) {
+                const f = e.target; evento('formulario-enviado', 'Formulario enviado: ' + (f.id || f.getAttribute('name') || 'sin-id'));
+            }, true);
         })();
 
         // ===== NUEVO v3: alertas automáticas, movimiento e imágenes de respaldo =====
