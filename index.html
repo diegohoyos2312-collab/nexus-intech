@@ -1621,6 +1621,74 @@
         @media (prefers-reduced-motion: reduce) { .nx-g-slide, .nx-g-slide.on img { transition: none; animation: none; } }
 
     </style>
+
+<style id="nxq-accesos">
+/* ===== Accesos rápidos con foto (portada) ===== */
+.nxq{position:relative;z-index:20}
+.nxq-k{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;background:linear-gradient(110deg,#A37456,#E0AA84 55%,#A37456);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* --- A: tarjetas con foto sobre la portada --- */
+.nxq-a{margin-top:-120px;padding:0 1.5rem 3.2rem}
+.nxq-a .wrap{max-width:1240px;margin:0 auto}
+.nxq-a .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.nxq-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none;cursor:pointer;border:1px solid rgba(224,170,132,.35);box-shadow:0 24px 48px rgba(20,20,19,.28);background:#1E1E1C;text-align:left;font:inherit;padding:0}
+.nxq-card .ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.nxq-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,19,.25) 0%,rgba(20,20,19,.72) 38%,rgba(20,20,19,.96) 100%)}
+.nxq-card .tx{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.nxq-card:hover .ph{transform:scale(1.09)}
+.nxq-card:hover{border-color:#E0AA84}
+.nxq-card .tx{position:relative;z-index:2;padding:1.25rem 1.3rem 1.2rem;display:grid;gap:.35rem}
+.nxq-card .n{font-size:.68rem;letter-spacing:.22em;color:#E0AA84;font-weight:700}
+.nxq-card h3{font-family:'Cormorant Garamond',serif;font-size:1.75rem;line-height:1.05;font-weight:500;margin:0;color:#fff}
+.nxq-card p{font-size:.84rem;line-height:1.45;color:rgba(255,255,255,.82);margin:0}
+.nxq-card .go{display:inline-flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#E0AA84}
+.nxq-card .go i{transition:transform .35s}
+.nxq-card:hover .go i{transform:translateX(5px)}
+.nxq-card .tap{position:absolute;z-index:3;top:14px;right:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(110deg,#A37456,#E0AA84 55%,#A37456);color:#1E1E1C;font-size:.9rem;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .35s}
+.nxq-card:hover .tap{transform:translateX(3px)}
+.nxq-card:active{transform:scale(.97)}
+.nxq-card{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .2s,border-color .35s}
+.nxq-card:focus-visible{outline:3px solid #E0AA84;outline-offset:3px}
+.nxq-card .ln{position:absolute;left:0;right:0;top:0;height:3px;z-index:3;background:linear-gradient(110deg,#A37456,#E0AA84 55%,#A37456)}
+.nxq-a .foot{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+.nxq-a .foot a{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:6px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-decoration:none}
+.nxq-a .foot .p1{background:#1E1E1C;color:#fff}
+.nxq-a .foot .p2{border:1px solid #9C6C4E;color:#1E1E1C}
+.nxq-a .foot .p1:hover{background:#9C6C4E}
+.nxq-a .foot .p2:hover{background:#9C6C4E;color:#fff}
+@media (max-width:980px){
+  .nxq-a .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .nxq-a{margin-top:-70px;padding:0 .9rem 2.2rem}
+  .nxq-a .grid{gap:.65rem}
+  .nxq-card{min-height:158px;border-radius:14px}
+  .nxq-card .tx{padding:.8rem .8rem .85rem;gap:.25rem}
+  .nxq-card .n{display:none}
+  .nxq-card h3{font-size:1.32rem}
+  .nxq-card p{font-size:.72rem;line-height:1.35}
+  .nxq-card .go{display:none}
+  .nxq-card .tap{width:34px;height:34px;top:10px;right:10px;font-size:.8rem}
+}
+
+/* Portada más compacta para que las tarjetas se vean al entrar */
+.hero{min-height:0 !important;padding-top:3.2rem;padding-bottom:9.5rem}
+.hero-trust{display:none}
+.nx-hero-ui{display:none}
+.nx-coin-wrap{transform:scale(.72);margin:-18px auto -14px}
+.hero-actions .btn-primary{display:none}
+@media (max-width:640px){
+  .hero{padding-top:1.2rem;padding-bottom:5.6rem}
+  .nx-coin-wrap{transform:scale(.5);margin:-34px auto -38px}
+  .hero-eyebrow{font-size:.58rem;padding:.35rem .8rem;margin-bottom:.8rem}
+  .hero-content h1{font-size:2.15rem;margin-bottom:.6rem}
+  .hero-content > p:not(.hero-slogan){display:none}
+  .hero-content .hero-slogan{font-size:1.15rem}
+  .hero-actions a{padding:.8rem 1.2rem;font-size:.68rem}
+}
+.portal-panel,#aliados,#propiedades,#contacto{scroll-margin-top:84px}
+
+</style>
+
 </head>
 <body>
     <!-- Encabezado fijo -->
@@ -1676,6 +1744,27 @@
             </ul>
         </div>
     </section>
+
+    
+<!-- ===== ACCESOS RÁPIDOS  ===== -->
+<div class="nxq" id="accesos">
+  <!-- Opción A -->
+  <section class="nxq-a" aria-label="Accesos rápidos">
+    <div class="wrap">
+      <div class="grid">
+        <button type="button" class="nxq-card" onclick="nxqGo('panel-inmobiliaria')" aria-label="Inmobiliaria: comprar, vender o arrendar"><span class="ln"></span><span class="tap" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span><span class="ph" style="background-image:url('assets/casa-lujo.jpg')"></span><span class="tx"><span class="n">01 · INMOBILIARIA</span><h3>Comprar, vender o arrendar</h3><p>Casas, apartamentos, fincas, lotes y locales en Colombia.</p><span class="go">Ver propiedades <i class="fa-solid fa-arrow-right"></i></span></span></button>
+        <button type="button" class="nxq-card" onclick="nxqGo('panel-construccion')" aria-label="Construcción: construir o remodelar"><span class="ln"></span><span class="tap" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span><span class="ph" style="background-image:url('assets/gruas-obra.jpg')"></span><span class="tx"><span class="n">02 · CONSTRUCCIÓN</span><h3>Construir o remodelar</h3><p>Obras civiles, alquiler de equipos y personal certificado.</p><span class="go">Ver construcción <i class="fa-solid fa-arrow-right"></i></span></span></button>
+        <button type="button" class="nxq-card" onclick="nxqGo('panel-ingenieria')" aria-label="Ingeniería y tecnología: planos, BIM y dron"><span class="ln"></span><span class="tap" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span><span class="ph" style="background-image:url('assets/dron-aereo.jpg')"></span><span class="tx"><span class="n">03 · INGENIERÍA Y TECNOLOGÍA</span><h3>Planos, BIM y dron</h3><p>Diseño, renders 3D, topografía y venta de proyectos.</p><span class="go">Ver tecnología <i class="fa-solid fa-arrow-right"></i></span></span></button>
+        <a class="nxq-card" href="#aliados" onclick="nxqGo('aliados');return false;" aria-label="Red de aliados: trabaja con NEXUS"><span class="ln"></span><span class="tap" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span><span class="ph" style="background-image:url('assets/apreton-manos.jpg')"></span><span class="tx"><span class="n">04 · RED DE ALIADOS</span><h3>Trabaja con NEXUS</h3><p>Asesores, contratistas y proveedores: únete a la red.</p><span class="go">Quiero ser aliado <i class="fa-solid fa-arrow-right"></i></span></span></a>
+      </div>
+      <div class="foot">
+        <a class="p1" href="#contacto"><i class="fa-solid fa-handshake"></i> Cotizar mi proyecto</a>
+        <a class="p2" href="#propiedades"><i class="fa-solid fa-house"></i> Propiedad destacada</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
 
     <div class="marquee" aria-label="Servicios NEXUS"><div class="marquee-track"><span>Compra y venta</span><span>Arrendamiento</span><span>Obras civiles</span><span>Remodelación</span><span>Alquiler de equipos</span><span>Ingeniería estructural</span><span>Topografía</span><span>Drones</span><span>Modelado BIM</span><span>Renders 3D</span><span>Licencias y permisos</span><span>Supervisión de obra</span><span>Análisis de viabilidad</span><span>Venta de proyectos en EE. UU.</span><span>Compra y venta</span><span>Arrendamiento</span><span>Obras civiles</span><span>Remodelación</span><span>Alquiler de equipos</span><span>Ingeniería estructural</span><span>Topografía</span><span>Drones</span><span>Modelado BIM</span><span>Renders 3D</span><span>Licencias y permisos</span><span>Supervisión de obra</span><span>Análisis de viabilidad</span><span>Venta de proyectos en EE. UU.</span></div></div>
 
@@ -3161,5 +3250,14 @@
         }
 
     </script>
+<script>
+/* Accesos rápidos: abre la unidad y baja directo a su título */
+function nxqGo(id){
+  if(id.indexOf('panel-')===0 && typeof openDivisionPanel==='function'){ openDivisionPanel(id); }
+  var el=document.getElementById(id); if(!el) return;
+  var go=function(){ var h=(document.querySelector('header')||{}).offsetHeight||70; window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-h-12,behavior:'smooth'}); };
+  setTimeout(go,60); setTimeout(go,700);
+}
+</script>
 </body>
 </html>
