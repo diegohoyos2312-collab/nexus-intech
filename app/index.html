@@ -129,6 +129,32 @@ button{background:none;border:0;cursor:pointer}
 .sv li::before{content:'';flex:none;width:7px;height:8px;margin-top:7px;background:var(--c1);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 .sv .btn{width:100%}
 
+/* catálogo */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 10px;margin:0 -18px;scrollbar-width:none;position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10;background:var(--alab)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.8rem}
+.chips button[aria-pressed=true]{background:var(--char);color:var(--c2);border-color:var(--char)}
+.cat{display:grid;gap:14px;margin-top:6px}
+.pc{display:block;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);text-decoration:none;box-shadow:0 10px 24px rgba(20,20,19,.06);animation:up .5s both;animation-delay:calc(var(--i)*50ms);transition:transform .2s}
+.pc:active{transform:scale(.98)}
+.pc .im{position:relative;aspect-ratio:16/10;background:#ddd center/cover}
+.pc .tg{position:absolute;top:10px;left:10px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.35rem .7rem;border-radius:99px;background:var(--char);color:var(--c2)}
+.pc .rf{position:absolute;bottom:10px;left:10px;font-size:.62rem;font-weight:600;padding:.3rem .6rem;border-radius:99px;background:rgba(246,244,239,.9);color:var(--char)}
+.pc .rf.real{background:var(--cg)}
+.pc .bd{padding:12px 14px 14px;display:grid;gap:3px}
+.pc .loc{font-size:.74rem;color:var(--gray)}
+.pc h3{font-size:1.45rem}
+.pc p{font-size:.82rem;color:#4b4a46}
+.pc .mas{margin-top:6px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--bronze)}
+.vend{margin:22px 0 6px;border-radius:16px;padding:18px;background:linear-gradient(110deg,#0E3B45 0%,#1E1E1C 60%,#4A2E1E 100%);color:var(--alab);display:grid;gap:8px}
+.vend h3{font-size:1.6rem;color:#fff}.vend p{font-size:.84rem;color:rgba(246,244,239,.8)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#111}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center}
+.cnt{position:absolute;right:12px;bottom:12px;z-index:2;font-size:.7rem;font-weight:700;color:#fff;background:rgba(20,20,19,.6);padding:.3rem .6rem;border-radius:99px}
+.pd{padding:16px 18px 0;display:grid;gap:8px}
+.pd h1{font-size:2.3rem}
+.pd .btn{width:100%}
 /* contacto */
 .ct{display:grid;gap:10px;margin-top:16px}
 .ct a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;min-height:68px}
@@ -186,7 +212,7 @@ button{background:none;border:0;cursor:pointer}
     <div class="sec-h"><h2>¿Qué necesitas?</h2></div>
     <div class="units" id="units"></div>
 
-    <div class="sec-h"><h2>Propiedad destacada</h2><a href="https://diegohoyos2312-collab.github.io/nexus-intech/#propiedades" target="_blank" rel="noopener">Ver en la web</a></div>
+    <div class="sec-h"><h2>Propiedad destacada</h2><a href="#catalogo">Ver catálogo</a></div>
     <article class="prop">
       <div class="car" id="car">
         <img src="fotos/azotea-06-sala-comedor.jpg" alt="Sala comedor de la casa en La Azotea">
@@ -200,7 +226,7 @@ button{background:none;border:0;cursor:pointer}
         <h3>Casa remodelada en La Azotea</h3>
         <span class="loc">Barrio La Azotea, Villavicencio — Colombia</span>
         <span class="pr">Precio de referencia: $165.000.000 COP</span>
-        <a class="btn dk" id="waProp" href="#" target="_blank" rel="noopener" style="margin-top:6px">Agendar visita</a>
+        <div class="btns" style="margin-top:6px"><a class="btn cu" href="#p-0">Ver ficha</a><a class="btn dk" id="waProp" href="#" target="_blank" rel="noopener">Agendar visita</a></div>
       </div>
     </article>
   </div>
@@ -228,6 +254,30 @@ button{background:none;border:0;cursor:pointer}
   <div class="pad"><div class="svl" id="uL"></div></div>
 </section>
 
+<!-- CATÁLOGO DE PROPIEDADES -->
+<section class="view" id="v-catalogo">
+  <div class="pad" style="padding-top:22px">
+    <span class="k">01 · Inmobiliaria</span>
+    <h1 style="font-size:2.6rem;margin:6px 0 4px">Catálogo de propiedades</h1>
+    <p style="color:var(--gray);font-size:.88rem;margin-bottom:12px">Compra, venta y arriendo en Villavicencio y el Meta. Toca una propiedad para ver la ficha.</p>
+    <div class="chips" id="fil" role="group" aria-label="Filtrar propiedades"></div>
+    <div class="cat" id="cat"></div>
+    <div class="vend">
+      <span class="k">Propietarios</span>
+      <h3>¿Quieres vender o arrendar tu propiedad?</h3>
+      <p>La publicamos en NEXUS y la movemos con nuestra red de asesores aliados.</p>
+      <a class="btn cu" id="waVend" href="#" target="_blank" rel="noopener">Publicar mi propiedad</a>
+      <a class="btn gh" href="#u-inm">Ver servicios inmobiliarios</a>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA DE PROPIEDAD -->
+<section class="view" id="v-ficha">
+  <div style="position:relative"><div class="gal" id="pGal"></div><span class="cnt" id="pCnt"></span></div>
+  <div class="pd" id="pBd"></div>
+</section>
+
 <!-- CONTACTO -->
 <section class="view" id="v-contacto">
   <div class="pad" style="padding-top:22px">
@@ -247,7 +297,7 @@ button{background:none;border:0;cursor:pointer}
 <div class="tabs"><nav aria-label="Menú principal">
   <a href="#inicio" data-tab="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
   <a href="#servicios" data-tab="servicios"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>Servicios</a>
-  <a href="#u-inm" data-tab="u-inm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg>Propiedades</a>
+  <a href="#catalogo" data-tab="catalogo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg>Propiedades</a>
   <a href="#contacto" data-tab="contacto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Contacto</a>
 </nav></div>
 
@@ -296,7 +346,7 @@ const U=[
       ['equipo','Proveedores de equipos','Alquila tus equipos a nuestras obras',['Contratos con NEXUS','Clientes recurrentes']]]}
 ];
 const $=id=>document.getElementById(id);
-const card=(u,i)=>'<a class="uc" style="--i:'+i+'" href="#u-'+u.id+'" aria-label="'+u.k.split('· ')[1]+': '+u.n+'"><span class="ln"></span><span class="ph" style="background-image:url('+u.ph+')"></span><span class="tap" aria-hidden="true">'+ic('arr',14).replace(HX.casa,'<path d="M5 12h14M13 6l6 6-6 6"/>')+'</span><span class="t"><h3>'+u.n+'</h3><small>'+u.s+'</small></span></a>';
+const card=(u,i)=>'<a class="uc" style="--i:'+i+'" href="'+(u.id==='inm'?'#catalogo':'#u-'+u.id)+'" aria-label="'+u.k.split('· ')[1]+': '+u.n+'"><span class="ln"></span><span class="ph" style="background-image:url('+u.ph+')"></span><span class="tap" aria-hidden="true">'+ic('arr',14).replace(HX.casa,'<path d="M5 12h14M13 6l6 6-6 6"/>')+'</span><span class="t"><h3>'+u.n+'</h3><small>'+u.s+'</small></span></a>';
 $('units').innerHTML=U.map(card).join('');$('units2').innerHTML=U.map(card).join('');
 $('waHero').href=wa('Hola NEXUS Intech, quiero cotizar un proyecto.');
 $('waProp').href=wa('Hola NEXUS Intech, quiero agendar una visita a la casa en La Azotea, Villavicencio.');
@@ -307,16 +357,50 @@ function unit(id){const u=U.find(x=>x.id===id)||U[0];
   $('uL').innerHTML=u.sv.map((s,i)=>'<details class="sv"'+(i===0?' open':'')+'><summary><span class="hx">'+ic(s[0])+'</span><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class="in"><ul>'+s[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn wa" target="_blank" rel="noopener" href="'+wa('Hola NEXUS Intech, quiero información sobre: '+s[1]+'.')+'">Cotizar por WhatsApp</a></div></details>').join('');
   return u}
 
+/* ===== Catálogo (mismas propiedades que la página web) ===== */
+const AZ=['06-sala-comedor','01-fachada','02-patio-frontal','03-corredor-cubierto','04-cocina-integral','05-cocina-barra','07-pasillo-jardin-vertical','08-habitacion','09-bano','10-entorno-calle'].map(n=>'fotos/azotea-'+n+'.jpg');
+const P=[
+ {id:0,type:'casa',real:1,title:'Casa remodelada en La Azotea',location:'Barrio La Azotea, Villavicencio — Colombia',desc:'2 habitaciones, patio frontal amplio con portón vehicular, cocina integral nueva y recién remodelada. Fotos reales. Valor de referencia: $165.000.000 COP.',img:AZ[0],gal:AZ,tag:'Disponible'},
+ {id:1,type:'casa',title:'Residencia Barzal Alto',location:'Villavicencio, Meta — Colombia',desc:'Vivienda de diseño contemporáneo con distribución funcional y zonas sociales.',img:'fotos/casa-lujo.jpg',tag:'Venta'},
+ {id:2,type:'casa',title:'Vivienda La Primavera',location:'Vía Catama, Villavicencio — Colombia',desc:'Espacios amplios, iluminación natural y entorno residencial consolidado.',img:'fotos/casa-moderna.jpg',tag:'Venta'},
+ {id:3,type:'apartamento',title:'Apartamento Panorama',location:'Centro, Villavicencio — Colombia',desc:'Ubicación urbana estratégica con buena ventilación y acceso rápido a servicios.',img:'fotos/edificio-apartamentos.jpg',tag:'Venta'},
+ {id:4,type:'apartamento',title:'Apartamento Altavista',location:'Villavicencio — Colombia',desc:'Distribución práctica, seguridad y cercanía a corredores principales.',img:'fotos/apartamento-interior.jpg',tag:'Alquiler'},
+ {id:5,type:'finca',title:'Finca El Encanto',location:'Guayuriba, Villavicencio — Colombia',desc:'Predio rural con áreas productivas, zonas verdes y acceso vehicular.',img:'fotos/terreno-campo.jpg',tag:'Venta'},
+ {id:6,type:'finca',title:'Finca San Francisco',location:'Vía Puerto López, Meta — Colombia',desc:'Terreno amplio con espacios recreativos y proyección agropecuaria.',img:'fotos/casa-residencia.jpg',tag:'Venta'},
+ {id:7,type:'lote',title:'Lote Corredor Vial',location:'Anillo Vial, Meta — Colombia',desc:'Terreno con frente sobre vía y potencial para desarrollo comercial, logístico o de servicios.',img:'fotos/terreno-campo.jpg',tag:'Venta'},
+ {id:8,type:'lote',title:'Lote Quintas de la Sabana',location:'Vía Acacías, Meta — Colombia',desc:'Lote en sector residencial con disponibilidad para proyecto constructivo.',img:'fotos/terreno-campo.jpg',tag:'Venta'},
+ {id:9,type:'local',title:'Local Comercial Centro',location:'Villavicencio — Colombia',desc:'Espacio comercial adaptable para atención al público, oficina o comercio.',img:'fotos/oficina.jpg',tag:'Comercial'},
+ {id:10,type:'alquiler',title:'Vivienda en Arrendamiento',location:'Quintas de San Fernando, Colombia',desc:'Inmueble disponible para arrendamiento con gestión y acompañamiento de NEXUS Intech.',img:'fotos/interior-moderno.jpg',tag:'Alquiler'}
+];
+const FIL=[['all','Todos'],['casa','Casas'],['apartamento','Apartamentos'],['finca','Fincas'],['lote','Lotes'],['local','Locales'],['alquiler','Alquiler']];
+let fil='all';
+function catalog(){
+  $('fil').innerHTML=FIL.map(([k,t])=>'<button type="button" data-f="'+k+'" aria-pressed="'+(k===fil)+'">'+t+'</button>').join('');
+  const L=fil==='all'?P:P.filter(p=>p.type===fil||(fil==='alquiler'&&p.tag==='Alquiler'));
+  $('cat').innerHTML=L.map((p,i)=>'<a class="pc" style="--i:'+i+'" href="#p-'+p.id+'"><div class="im" style="background-image:url('+p.img+')"><span class="tg">'+p.tag+'</span><span class="rf'+(p.real?' real':'')+'">'+(p.real?'Fotos reales':'Referencia de portafolio')+'</span></div><div class="bd"><span class="loc">'+p.location+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><span class="mas">Ver ficha →</span></div></a>').join('')}
+$('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fil=b.dataset.f;catalog()});
+$('waVend').href=wa('Hola NEXUS Intech, quiero publicar mi propiedad para venta o arriendo.');
+function ficha(id){const p=P.find(x=>x.id===+id)||P[0],g=p.gal||[p.img];
+  $('pGal').innerHTML=g.map((u,i)=>'<img src="'+u+'" alt="'+p.title+', foto '+(i+1)+'"'+(i?' loading="lazy"':'')+'>').join('');
+  $('pCnt').textContent=g.length>1?'1 / '+g.length:'';$('pGal').scrollLeft=0;
+  $('pGal').onscroll=()=>{const c=$('pGal');$('pCnt').textContent=g.length>1?(Math.round(c.scrollLeft/c.clientWidth)+1)+' / '+g.length:''};
+  $('pBd').innerHTML='<span class="k">'+p.tag+' · '+(p.real?'Fotos reales':'Referencia de portafolio')+'</span><h1>'+p.title+'</h1><span style="color:var(--gray);font-size:.84rem">'+p.location+'</span><p style="font-size:.92rem">'+p.desc+'</p>'+
+   '<a class="btn wa" target="_blank" rel="noopener" href="'+wa('Hola NEXUS Intech, me interesa la propiedad: '+p.title+' ('+p.location+'). ¿Me dan más información?')+'">Consultar por WhatsApp</a>'+
+   '<a class="btn dk" target="_blank" rel="noopener" href="'+wa('Hola NEXUS Intech, quiero agendar una visita a: '+p.title+'.')+'">Agendar visita</a>'+
+   '<a class="btn" style="border:1px solid var(--line)" href="#catalogo">Volver al catálogo</a>'}
+
 /* carrusel */
 $('car').addEventListener('scroll',()=>{const c=$('car'),i=Math.round(c.scrollLeft/c.clientWidth);[...$('dots').children].forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
 
 /* navegación */
 function route(){const h=(location.hash||'#inicio').slice(1);let v=h,tab=h;
-  if(h.startsWith('u-')){unit(h.slice(2));v='unidad';tab=h==='u-inm'?'u-inm':'servicios'}
-  if(!['inicio','servicios','contacto','unidad'].includes(v))v=tab='inicio';
+  if(h.startsWith('u-')){unit(h.slice(2));v='unidad';tab=h==='u-inm'?'catalogo':'servicios'}
+  if(h.startsWith('p-')){ficha(h.slice(2));v='ficha';tab='catalogo'}
+  if(v==='catalogo')catalog();
+  if(!['inicio','servicios','contacto','unidad','catalogo','ficha'].includes(v))v=tab='inicio';
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('.tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('top').classList.toggle('sub',v==='unidad');window.scrollTo(0,0);
+  $('top').classList.toggle('sub',v==='unidad'||v==='ficha');window.scrollTo(0,0);
   const hv=$('heroVid');if(hv){v==='inicio'?hv.play().catch(()=>{}):hv.pause()}}
 $('back').addEventListener('click',()=>history.length>1?history.back():location.hash='#servicios');
 addEventListener('hashchange',route);

@@ -1,5 +1,5 @@
 /* NEXUS Intech — trabajador de la app: guarda la app para que abra rápido y con mala señal */
-const V = 'nexus-app-v2';
+const V = 'nexus-app-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './img/logo.jpg', './img/icon-192.png', './img/icon-512.png',
