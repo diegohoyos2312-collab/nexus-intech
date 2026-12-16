@@ -1,0 +1,17 @@
+{
+  "name": "NEXUS Intech",
+  "short_name": "NEXUS",
+  "description": "Inmobiliaria, construcción e ingeniería en un solo lugar. Colombia y Estados Unidos.",
+  "lang": "es",
+  "start_url": "./?fuente=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E1E1C",
+  "theme_color": "#1E1E1C",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

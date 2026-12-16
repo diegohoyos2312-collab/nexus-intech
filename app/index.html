@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXUS Intech</title>
+<meta name="description" content="Inmobiliaria, construcción e ingeniería en un solo lugar. Colombia y Estados Unidos.">
+<meta name="theme-color" content="#1E1E1C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--alab:#F6F4EF;--stone:#EAE6DF;--char:#1E1E1C;--char2:#2a2a27;--bronze:#9C6C4E;--c1:#A37456;--c2:#E0AA84;--teal:#0E3B45;--teal2:#1F7A85;--gray:#6E6D69;--line:rgba(20,20,19,.12);
+--cg:linear-gradient(110deg,#A37456,#E0AA84 55%,#A37456);--safe-b:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--alab);color:var(--char);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance}
+a,button{-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + var(--safe-b));position:relative}
+.view{display:none}.view.on{display:block;animation:vin .45s cubic-bezier(.16,1,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.k{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;background:var(--cg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pad{padding:0 18px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}
+.sec-h h2{font-size:1.75rem}
+.sec-h a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--bronze);text-decoration:none}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(30,30,28,.86);backdrop-filter:blur(14px);color:var(--alab);border-bottom:1px solid rgba(224,170,132,.25)}
+.top img{width:30px;height:33px;border-radius:4px}
+.top b{font-size:.92rem;letter-spacing:.22em;font-weight:600}
+.top .badge{font-size:.56rem;letter-spacing:.14em;font-weight:700;background:var(--bronze);color:#fff;padding:.2rem .5rem;border-radius:99px}
+.top .back{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(224,170,132,.4);place-items:center;color:var(--alab)}
+.top.sub .back{display:grid}.top.sub img{display:none}
+.top .inst{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--cg);color:var(--char);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.top .inst[hidden]{display:none}
+
+/* portada 3D */
+.stage{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,#3a3129 0%,#1e1e1c 55%,#141413 100%);color:#fff;isolation:isolate}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:0}
+.stage .fbk{position:absolute;inset:0;background:url(fotos/casa-moderna.jpg) center/cover;z-index:0;animation:kb 22s ease-in-out infinite alternate}
+.stage.gl .fbk{display:none}
+@keyframes kb{to{transform:scale(1.12)}}
+.stage::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,20,19,.15) 0%,rgba(20,20,19,0) 30%,rgba(20,20,19,.55) 62%,rgba(20,20,19,.95) 100%)}
+.hero{min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero .tx{position:relative;z-index:2;padding:0 20px 26px;text-align:center}
+.coin{width:62px;height:68px;margin:0 auto 10px;perspective:600px}
+.coin div{width:100%;height:100%;background:url(img/logo.jpg) center/contain no-repeat;border-radius:6px;animation:spin 9s linear infinite;transform-style:preserve-3d;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.hero .slg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;background:var(--cg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(2.3rem,10vw,3.1rem);margin:.2rem 0 .5rem;color:#fff}
+.hero p{color:rgba(246,244,239,.82);font-size:.86rem;max-width:30ch;margin:0 auto 18px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 16px;border-radius:10px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.cu{background:var(--cg);color:var(--char)}
+.btn.gh{border:1px solid rgba(255,255,255,.5);color:#fff;background:rgba(20,20,19,.45)}
+.btn.dk{background:var(--char);color:#fff}
+.btn.wa{background:#1f8f55;color:#fff}
+.live3d{position:absolute;z-index:2;top:14px;left:14px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--c2);border:1px solid rgba(224,170,132,.45);background:rgba(20,20,19,.45);padding:.4rem .7rem;border-radius:99px;backdrop-filter:blur(6px)}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.steps{position:absolute;z-index:2;top:14px;left:14px;right:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-bottom:8px}
+.steps span{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55);text-align:center;padding:.4rem 0;border-radius:99px;background:rgba(20,20,19,.4);backdrop-filter:blur(6px);border:1px solid rgba(224,170,132,.25);transition:all .4s}
+.steps span.on{color:var(--char);background:var(--cg);border-color:transparent}
+.steps i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--cg);border-radius:2px}
+.marq{background:var(--char);border-block:1px solid rgba(224,170,132,.3);overflow:hidden;padding:.7rem 0}
+.marq div{display:flex;gap:2rem;width:max-content;animation:mq 40s linear infinite}
+.marq span{color:var(--c2);font-size:.8rem;white-space:nowrap;display:flex;align-items:center;gap:2rem}
+.marq span::after{content:'';width:7px;height:8px;background:var(--c1);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* tarjetas de unidades (iguales a la web) */
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.uc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:168px;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;border:1px solid rgba(224,170,132,.35);box-shadow:0 14px 30px rgba(20,20,19,.18);background:#1e1e1c;text-align:left;transition:transform .2s;animation:up .6s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.uc:active{transform:scale(.97)}
+.uc .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.uc:hover .ph{transform:scale(1.08)}
+.uc::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,19,.2) 0%,rgba(20,20,19,.7) 42%,rgba(20,20,19,.96) 100%)}
+.uc .ln{position:absolute;left:0;right:0;top:0;height:3px;z-index:3;background:var(--cg)}
+.uc .tap{position:absolute;z-index:3;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cg);color:var(--char);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.uc .t{position:relative;z-index:2;padding:12px;display:grid;gap:3px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.uc h3{font-size:1.35rem;color:#fff}
+.uc small{font-size:.72rem;line-height:1.35;color:rgba(255,255,255,.82)}
+
+/* propiedad destacada */
+.prop{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px rgba(20,20,19,.08)}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:none;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center}
+.prop .bd{padding:14px 16px 16px;display:grid;gap:6px}
+.prop h3{font-size:1.55rem}
+.prop .loc{font-size:.8rem;color:var(--gray)}
+.prop .pr{font-weight:700;font-size:1rem;color:var(--bronze)}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:-26px;position:relative;z-index:2;padding-bottom:12px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}.dots i.on{background:#fff;width:16px;border-radius:4px;transition:width .3s}
+
+/* franja de confianza */
+.trust{margin-top:28px;background:linear-gradient(110deg,#0E3B45 0%,#1E1E1C 55%,#4A2E1E 100%);color:var(--alab);padding:24px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.trust b{display:block;font:500 2.2rem/1 'Cormorant Garamond',serif;background:var(--cg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trust span{font-size:.68rem;color:rgba(246,244,239,.75);line-height:1.3;display:block;margin-top:4px}
+
+/* pantalla de unidad */
+.uh{position:relative;height:min(46vh,360px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden}
+.uh .ph{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 18s ease-in-out infinite alternate}
+.uh::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,19,.1),rgba(20,20,19,.92))}
+.uh .t{position:relative;z-index:2;padding:0 18px 20px}
+.uh h1{font-size:2.6rem;color:#fff;margin-top:4px}
+.uh p{font-size:.86rem;color:rgba(255,255,255,.85);margin-top:6px;max-width:34ch}
+.svl{display:grid;gap:10px;margin-top:16px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .3s}
+.sv[open]{border-color:var(--c1)}
+.sv summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;min-height:64px}
+.sv summary::-webkit-details-marker{display:none}
+.hx{flex:none;width:42px;height:42px;display:grid;place-items:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--cg);color:var(--char)}
+.sv b{display:block;font-size:.95rem}.sv small{display:block;font-size:.76rem;color:var(--gray)}
+.sv .ch{margin-left:auto;transition:transform .3s;color:var(--bronze)}.sv[open] .ch{transform:rotate(90deg)}
+.sv .in{padding:0 14px 14px}
+.sv ul{list-style:none;display:grid;gap:7px;margin:2px 0 12px}
+.sv li{display:flex;gap:10px;font-size:.86rem}
+.sv li::before{content:'';flex:none;width:7px;height:8px;margin-top:7px;background:var(--c1);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.sv .btn{width:100%}
+
+/* contacto */
+.ct{display:grid;gap:10px;margin-top:16px}
+.ct a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;min-height:68px}
+.ct a b{display:block}.ct a small{color:var(--gray);font-size:.8rem;overflow-wrap:anywhere}
+.ct .go{margin-left:auto;color:var(--bronze)}
+
+/* barra inferior */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:8px 12px calc(8px + var(--safe-b));background:rgba(30,30,28,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(224,170,132,.3)}
+.tabs nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:560px}
+.tabs a{display:grid;justify-items:center;gap:3px;min-height:54px;padding-top:6px;border-radius:12px;text-decoration:none;color:rgba(246,244,239,.6);font-size:.66rem;font-weight:600;letter-spacing:.04em}
+.tabs a[aria-current=page]{color:var(--c2);background:rgba(224,170,132,.12)}
+
+/* hoja de instalación */
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(20,20,19,.6);backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.sheet .bx{width:100%;max-width:560px;background:var(--alab);border-radius:22px 22px 0 0;padding:22px 20px calc(22px + var(--safe-b));animation:sh .4s cubic-bezier(.16,1,.3,1)}
+@keyframes sh{from{transform:translateY(100%)}}
+.sheet h2{font-size:1.9rem;margin:6px 0 12px}
+.sheet ol{list-style:none;display:grid;gap:12px;margin-bottom:18px;counter-reset:s}
+.sheet li{display:flex;gap:12px;align-items:center;font-size:.9rem;counter-increment:s}
+.sheet li::before{content:counter(s);flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--char);color:var(--c2);font-weight:700;font-size:.8rem}
+.sheet .btn{width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top" id="top">
+  <button class="back" id="back" type="button" aria-label="Volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <img src="img/logo.jpg" alt="">
+  <b>NEXUS</b><span class="badge">CO • US</span>
+  <button class="inst" id="instBtn" type="button" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button>
+</header>
+
+<main>
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+  <div class="stage hero" id="heroStage">
+    <video class="hv" id="heroVid" src="video/portada.mp4" poster="video/portada.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="steps" aria-hidden="true"><span data-s="0">El lote</span><span data-s="1">La obra</span><span data-s="2">La entrega</span><i id="stBar"></i></div>
+    <div class="tx">
+      <div class="coin" aria-hidden="true"><div></div></div>
+      <p class="slg">Del primer cálculo a la última llave.</p>
+      <h1>Inmobiliaria, construcción e ingeniería</h1>
+      <p>En un solo lugar. Colombia y Estados Unidos.</p>
+      <div class="btns">
+        <a class="btn cu" href="#servicios">Ver servicios</a>
+        <a class="btn gh" id="waHero" href="#" target="_blank" rel="noopener">Cotizar</a>
+      </div>
+    </div>
+  </div>
+  <div class="marq" aria-hidden="true"><div><span>Compra y venta</span><span>Arrendamiento</span><span>Obras civiles</span><span>Remodelación</span><span>Alquiler de equipos</span><span>Topografía</span><span>Drones</span><span>Modelado BIM</span><span>Renders 3D</span><span>Licencias</span><span>Compra y venta</span><span>Arrendamiento</span><span>Obras civiles</span><span>Remodelación</span><span>Alquiler de equipos</span><span>Topografía</span><span>Drones</span><span>Modelado BIM</span><span>Renders 3D</span><span>Licencias</span></div></div>
+
+  <div class="pad">
+    <div class="sec-h"><h2>¿Qué necesitas?</h2></div>
+    <div class="units" id="units"></div>
+
+    <div class="sec-h"><h2>Propiedad destacada</h2><a href="https://diegohoyos2312-collab.github.io/nexus-intech/#propiedades" target="_blank" rel="noopener">Ver en la web</a></div>
+    <article class="prop">
+      <div class="car" id="car">
+        <img src="fotos/azotea-06-sala-comedor.jpg" alt="Sala comedor de la casa en La Azotea">
+        <img src="fotos/azotea-04-cocina-integral.jpg" alt="Cocina integral nueva" loading="lazy">
+        <img src="fotos/azotea-02-patio-frontal.jpg" alt="Patio frontal" loading="lazy">
+        <img src="fotos/azotea-01-fachada.jpg" alt="Fachada con portón vehicular" loading="lazy">
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="bd">
+        <span class="k">Casa · Venta</span>
+        <h3>Casa remodelada en La Azotea</h3>
+        <span class="loc">Barrio La Azotea, Villavicencio — Colombia</span>
+        <span class="pr">Precio de referencia: $165.000.000 COP</span>
+        <a class="btn dk" id="waProp" href="#" target="_blank" rel="noopener" style="margin-top:6px">Agendar visita</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="trust" aria-label="NEXUS en cifras">
+    <div><b>3</b><span>unidades de servicio</span></div>
+    <div><b>1</b><span>responsable por proyecto</span></div>
+    <div><b>2</b><span>países: Colombia y EE. UU.</span></div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="view" id="v-servicios">
+  <div class="pad" style="padding-top:22px">
+    <span class="k">Servicios</span>
+    <h1 style="font-size:2.6rem;margin:6px 0 4px">Elige una unidad</h1>
+    <p style="color:var(--gray);font-size:.88rem">Toca una foto para ver qué hacemos y pedir tu cotización.</p>
+    <div class="units" id="units2" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- UNIDAD -->
+<section class="view" id="v-unidad">
+  <div class="uh"><div class="ph" id="uPh"></div><div class="t"><span class="k" id="uK"></span><h1 id="uN"></h1><p id="uD"></p></div></div>
+  <div class="pad"><div class="svl" id="uL"></div></div>
+</section>
+
+<!-- CONTACTO -->
+<section class="view" id="v-contacto">
+  <div class="pad" style="padding-top:22px">
+    <span class="k">Contacto</span>
+    <h1 style="font-size:2.6rem;margin:6px 0 4px">Hablemos</h1>
+    <p style="color:var(--gray);font-size:.88rem">Cuéntanos tu proyecto. Te responde directamente la dirección de NEXUS.</p>
+    <div class="ct">
+      <a id="waCt" href="#" target="_blank" rel="noopener"><span class="hx">WA</span><span><b>WhatsApp</b><small>+1 415 589 9579</small></span><span class="go">›</span></a>
+      <a href="mailto:nexusintech2026@gmail.com"><span class="hx">@</span><span><b>Correo</b><small>nexusintech2026@gmail.com</small></span><span class="go">›</span></a>
+      <a href="https://diegohoyos2312-collab.github.io/nexus-intech/" target="_blank" rel="noopener"><span class="hx">www</span><span><b>Página web</b><small>Ver la página completa</small></span><span class="go">›</span></a>
+      <a href="https://diegohoyos2312-collab.github.io/nexus-intech/#aliados" target="_blank" rel="noopener"><span class="hx">+</span><span><b>Ser aliado de NEXUS</b><small>Asesores, contratistas y proveedores</small></span><span class="go">›</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="tabs"><nav aria-label="Menú principal">
+  <a href="#inicio" data-tab="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
+  <a href="#servicios" data-tab="servicios"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg>Servicios</a>
+  <a href="#u-inm" data-tab="u-inm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg>Propiedades</a>
+  <a href="#contacto" data-tab="contacto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Contacto</a>
+</nav></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="bx">
+    <span class="k">Instalar en iPhone</span>
+    <h2 id="shT">Lleva NEXUS en tu pantalla</h2>
+    <ol>
+      <li>Abre esta página en Safari.</li>
+      <li>Toca el botón Compartir (cuadro con flecha hacia arriba).</li>
+      <li>Elige «Agregar a inicio» y luego «Agregar».</li>
+    </ol>
+    <button class="btn dk" type="button" id="shX">Entendido</button>
+  </div>
+</div>
+</div>
+
+<script>
+/* ===== Datos: mismas unidades que la página web ===== */
+const WA='14155899579',wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const HX={casa:'<path d="M4 11l8-7 8 7v9H4z"/>',llave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2"/>',mundo:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',pub:'<path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/>',grua:'<path d="M6 21V4h2v17M4 21h8M8 5l11 3M17 8v5"/>',brocha:'<rect x="4" y="4" width="14" height="6" rx="1"/><path d="M18 7h2v5h-8v3M11 15h2v6h-2z"/>',equipo:'<rect x="3" y="12" width="12" height="5" rx="1"/><path d="M15 14h4l2 3h-6M6 12V8h6l3 4"/>',casco:'<path d="M4 16h16M6 16a6 6 0 0112 0M12 6v4M3 19h18"/>',ojo:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',viga:'<path d="M3 7h18M3 17h18M7 7l5 10 5-10"/>',topo:'<path d="M12 3v10M8 21l4-8 4 8"/><circle cx="12" cy="6" r="2"/>',dron:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 7l3 3h4l3-3"/><rect x="9" y="10" width="6" height="4" rx="1"/>',bim:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',render:'<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/>',graf:'<path d="M4 20V4M4 20h16"/><path d="M8 15l3-4 3 2 5-6"/>',red:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/>'};
+const ic=(k,s=20)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(HX[k]||HX.casa)+'</svg>';
+const U=[
+ {id:'inm',k:'01 · Inmobiliaria',n:'Comprar, vender o arrendar',s:'Casas, apartamentos, fincas, lotes y locales.',ph:'fotos/casa-lujo.jpg',hd:'fotos/interior-sala.jpg',mode:'inm',
+  sv:[['casa','Compra y venta','Casas, apartamentos, lotes y fincas',['Precio sugerido del inmueble','Publicación en la web y redes de NEXUS','Visitas acompañadas y negociación','Revisión de documentos antes de firmar']],
+      ['llave','Arrendamiento','Arrienda tu inmueble con respaldo',['Búsqueda y estudio del arrendatario','Contrato de arrendamiento','Entrega e inventario del inmueble']],
+      ['pub','Publicar mi propiedad','Te ayudamos a venderla o arrendarla',['Fotos y publicación del inmueble','Red de asesores aliados','Contrato con el propietario']],
+      ['mundo','Proyectos en EE. UU.','Conexión y venta de proyectos',['Asesoría binacional en español','Acompañamiento en el proceso']]]},
+ {id:'obra',k:'02 · Construcción',n:'Construir o remodelar',s:'Obras civiles, equipos y personal certificado.',ph:'fotos/gruas-obra.jpg',hd:'fotos/obra-estructura.jpg',mode:'obra',
+  sv:[['grua','Obras civiles','Construcción de casas y edificaciones',['Presupuesto detallado por actividad','Cronograma de obra','Maestros y cuadrillas con experiencia','Informes de avance con fotos']],
+      ['brocha','Remodelación','Cocinas, baños, fachadas y acabados',['Visita y diagnóstico','Propuesta de acabados','Ejecución con especialistas','Entrega limpia']],
+      ['equipo','Alquiler de equipos','Andamios, maquinaria y herramienta',['Andamios y formaletas','Maquinaria liviana y pesada','Entrega y recogida en obra']],
+      ['casco','Personal capacitado','Cuadrillas con certificación SST y alturas',['Personal por días o por obra','Contratistas aliados verificados']],
+      ['ojo','Supervisión de obra','Control de calidad, costos y tiempos',['Visitas de seguimiento','Control de cantidades y costos','Reportes al propietario']],
+      ['doc','Licencias y permisos','Trámites sin enredos',['Lista de documentos para tu proyecto','Radicación y seguimiento']]]},
+ {id:'ing',k:'03 · Ingeniería y Tecnología',n:'Planos, BIM y dron',s:'Diseño, renders 3D y topografía.',ph:'fotos/dron-aereo.jpg',hd:'fotos/planos-arquitectura.jpg',mode:'ing',
+  sv:[['viga','Ingeniería estructural','Diseño según la NSR-10',['Diseño estructural','Memorias de cálculo','Planos estructurales']],
+      ['bim','Modelado BIM','Tu proyecto completo en 3D antes de construir',['Modelo 3D coordinado','Cantidades de obra desde el modelo']],
+      ['render','Renders 3D','Mira tu proyecto terminado antes de empezar',['Imágenes realistas','Recorrido virtual en video']],
+      ['dron','Drones','Fotos y video aéreo profesional',['Video para venta de inmuebles','Seguimiento de avance de obra','Fotogrametría']],
+      ['topo','Topografía','Levantamientos del terreno',['Levantamiento del lote','Curvas de nivel','Replanteo en obra']],
+      ['graf','Análisis de viabilidad','Saber si conviene antes de invertir',['Revisión del lote','Costos estimados','Recomendación para decidir']]]},
+ {id:'ali',k:'04 · Red de aliados',n:'Trabaja con NEXUS',s:'Asesores, contratistas y proveedores.',ph:'fotos/apreton-manos.jpg',hd:'fotos/apreton-manos.jpg',mode:'inm',
+  sv:[['red','Asesores inmobiliarios','Comisión por cada negocio referido',['Publica tus propiedades en NEXUS','Vende el inventario de NEXUS']],
+      ['grua','Contratistas y maestros','Te conseguimos obras',['Proyectos en Colombia','Pago acordado por obra']],
+      ['equipo','Proveedores de equipos','Alquila tus equipos a nuestras obras',['Contratos con NEXUS','Clientes recurrentes']]]}
+];
+const $=id=>document.getElementById(id);
+const card=(u,i)=>'<a class="uc" style="--i:'+i+'" href="#u-'+u.id+'" aria-label="'+u.k.split('· ')[1]+': '+u.n+'"><span class="ln"></span><span class="ph" style="background-image:url('+u.ph+')"></span><span class="tap" aria-hidden="true">'+ic('arr',14).replace(HX.casa,'<path d="M5 12h14M13 6l6 6-6 6"/>')+'</span><span class="t"><h3>'+u.n+'</h3><small>'+u.s+'</small></span></a>';
+$('units').innerHTML=U.map(card).join('');$('units2').innerHTML=U.map(card).join('');
+$('waHero').href=wa('Hola NEXUS Intech, quiero cotizar un proyecto.');
+$('waProp').href=wa('Hola NEXUS Intech, quiero agendar una visita a la casa en La Azotea, Villavicencio.');
+$('waCt').href=wa('Hola NEXUS Intech, me comunico desde la app.');
+
+function unit(id){const u=U.find(x=>x.id===id)||U[0];
+  $('uPh').style.backgroundImage='url('+u.hd+')';$('uK').textContent=u.k;$('uN').textContent=u.n;$('uD').textContent=u.s;
+  $('uL').innerHTML=u.sv.map((s,i)=>'<details class="sv"'+(i===0?' open':'')+'><summary><span class="hx">'+ic(s[0])+'</span><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class="in"><ul>'+s[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn wa" target="_blank" rel="noopener" href="'+wa('Hola NEXUS Intech, quiero información sobre: '+s[1]+'.')+'">Cotizar por WhatsApp</a></div></details>').join('');
+  return u}
+
+/* carrusel */
+$('car').addEventListener('scroll',()=>{const c=$('car'),i=Math.round(c.scrollLeft/c.clientWidth);[...$('dots').children].forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+
+/* navegación */
+function route(){const h=(location.hash||'#inicio').slice(1);let v=h,tab=h;
+  if(h.startsWith('u-')){unit(h.slice(2));v='unidad';tab=h==='u-inm'?'u-inm':'servicios'}
+  if(!['inicio','servicios','contacto','unidad'].includes(v))v=tab='inicio';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('top').classList.toggle('sub',v==='unidad');window.scrollTo(0,0);
+  const hv=$('heroVid');if(hv){v==='inicio'?hv.play().catch(()=>{}):hv.pause()}}
+$('back').addEventListener('click',()=>history.length>1?history.back():location.hash='#servicios');
+addEventListener('hashchange',route);
+
+/* instalación */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);let deferred=null;
+if(!standalone){if(ios)$('instBtn').hidden=false;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instBtn').hidden=false});}
+$('instBtn').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('instBtn').hidden=true}else $('sheet').classList.add('on')});
+$('shX').addEventListener('click',()=>$('sheet').classList.remove('on'));
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')});
+addEventListener('appinstalled',()=>{$('instBtn').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+
+<script>
+/* etapas sincronizadas con el video: lote → obra → entrega */
+(function(){const v=document.getElementById('heroVid');if(!v)return;const sp=[...document.querySelectorAll('.steps span')],bar=document.getElementById('stBar');
+function tick(){const d=v.duration||10,t=v.currentTime,k=t<2.8?0:t<6.5?1:2;sp.forEach((e,i)=>e.classList.toggle('on',i===k));bar.style.width=(t/d*100)+'%';requestAnimationFrame(tick)}
+v.addEventListener('playing',()=>requestAnimationFrame(tick),{once:true});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})();
+</script>
+<script>route();</script>
+</body>
+</html>
